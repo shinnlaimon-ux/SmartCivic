@@ -1,0 +1,29 @@
+:root,
+.pg {
+  --bg: #c8d9e6;
+  --sf: #fff;
+  --sf2: #f5efeb;
+  --nv: #fff;
+  --tx: #2f4156;
+  --mu: #44596a;
+  --ac: #567c8d;
+  --bt: #2f4156;
+  --bf: #fff;
+  --bd: #c8d9e6;
+  --hero: #2f4156;
+}
+
+.dark,
+.pg.dark {
+  --bg: #2f4156;
+  --sf: #3b5068;
+  --sf2: #243445;
+  --nv: #2f4156;
+  --tx: #fff;
+  --mu: #c8d9e6;
+  --ac: #8fb3c4;
+  --bt: #c8d9e6;
+  --bf: #2f4156;
+  --bd: #567c8d;
+  --hero: #243445;
+}

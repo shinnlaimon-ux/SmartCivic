@@ -1,0 +1,156 @@
+[
+  {
+    "id": "FAQ-001",
+    "faqId": 1,
+    "intentName": "Complaint Tracking",
+    "category": "Complaint Tracking",
+    "defaultOpen": true,
+    "isShortcut": true,
+    "translations": {
+      "en": {
+        "question": "How can I track my complaint?",
+        "answer": "Open My Complaints, then choose View Details. The timeline shows each step and staff remarks."
+      },
+      "hi": {
+        "question": "मैं अपनी शिकायत कैसे ट्रैक कर सकता हूँ?",
+        "answer": "मेरी शिकायतें खोलें, फिर विवरण देखें चुनें। टाइमलाइन में हर चरण और स्टाफ की टिप्पणी दिखती है।"
+      },
+      "pa": {
+        "question": "ਮੈਂ ਆਪਣੀ ਸ਼ਿਕਾਇਤ ਕਿਵੇਂ ਟ੍ਰੈਕ ਕਰ ਸਕਦਾ ਹਾਂ?",
+        "answer": "ਮੇਰੀਆਂ ਸ਼ਿਕਾਇਤਾਂ ਖੋਲ੍ਹੋ, ਫਿਰ ਵੇਰਵੇ ਵੇਖੋ ਚੁਣੋ। ਟਾਈਮਲਾਈਨ ਵਿੱਚ ਹਰ ਕਦਮ ਅਤੇ ਸਟਾਫ਼ ਦੀ ਟਿੱਪਣੀ ਦਿਸਦੀ ਹੈ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-002",
+    "faqId": 2,
+    "intentName": "Complaint Resolution SLA",
+    "category": "Complaint Tracking",
+    "defaultOpen": false,
+    "isShortcut": false,
+    "translations": {
+      "en": {
+        "question": "How long does a complaint take?",
+        "answer": "Resolution timelines follow departmental SLAs: Water Supply & Sanitation issues target 24 hours, Streetlights & Safety target 48 hours, and Roads or Civil works target 72 hours. Overdue tickets automatically escalate to Tier 2 officers."
+      },
+      "hi": {
+        "question": "शिकायत में कितना समय लगता है?",
+        "answer": "समाधान विभागीय SLA के अनुसार होता है: जल आपूर्ति और स्वच्छता के लिए 24 घंटे, स्ट्रीटलाइट और सुरक्षा के लिए 48 घंटे, और सड़कों के लिए 72 घंटे। समय-सीमा पार होने पर शिकायत स्वतः उच्च अधिकारी के पास जाती है।"
+      },
+      "pa": {
+        "question": "ਸ਼ਿਕਾਇਤ ਵਿੱਚ ਕਿੰਨਾ ਸਮਾਂ ਲੱਗਦਾ ਹੈ?",
+        "answer": "ਹੱਲ ਵਿਭਾਗੀ SLA ਅਨੁਸਾਰ ਹੁੰਦਾ ਹੈ: ਪਾਣੀ ਸਪਲਾਈ ਅਤੇ ਸਫ਼ਾਈ ਲਈ 24 ਘੰਟੇ, ਸਟਰੀਟ ਲਾਈਟ ਅਤੇ ਸੁਰੱਖਿਆ ਲਈ 48 ਘੰਟੇ, ਅਤੇ ਸੜਕਾਂ ਲਈ 72 ਘੰਟੇ। ਮਿਆਦ ਲੰਘਣ 'ਤੇ ਸ਼ਿਕਾਇਤ ਆਪਣੇ ਆਪ ਉੱਚ ਅਧਿਕਾਰੀ ਕੋਲ ਜਾਂਦੀ ਹੈ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-003",
+    "faqId": 3,
+    "intentName": "Language Preferences",
+    "category": "Account and Profile",
+    "defaultOpen": false,
+    "isShortcut": false,
+    "translations": {
+      "en": {
+        "question": "How do I change my language?",
+        "answer": "Use the Language selector in the top navigation bar or go to Profile → Preferences to switch between English, हिन्दी, and ਪੰਜਾਬੀ at any time."
+      },
+      "hi": {
+        "question": "मैं अपनी भाषा कैसे बदलूँ?",
+        "answer": "ऊपरी नेविगेशन बार में भाषा चयनकर्ता का उपयोग करें या प्रोफ़ाइल → पसंद में जाकर कभी भी English, हिन्दी या ਪੰਜਾਬੀ चुनें।"
+      },
+      "pa": {
+        "question": "ਮੈਂ ਆਪਣੀ ਭਾਸ਼ਾ ਕਿਵੇਂ ਬਦਲਾਂ?",
+        "answer": "ਉੱਪਰਲੇ ਨੈਵੀਗੇਸ਼ਨ ਬਾਰ ਵਿੱਚ ਭਾਸ਼ਾ ਚੁਣਨ ਵਾਲੇ ਵਿਕਲਪ ਦੀ ਵਰਤੋਂ ਕਰੋ ਜਾਂ ਪ੍ਰੋਫਾਈਲ → ਪਸੰਦਾਂ ਵਿੱਚ ਜਾ ਕੇ English, हिन्दी ਜਾਂ ਪੰਜਾਬੀ ਚੁਣੋ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-004",
+    "faqId": 4,
+    "intentName": "Property Tax",
+    "category": "Government Services",
+    "defaultOpen": false,
+    "isShortcut": true,
+    "translations": {
+      "en": {
+        "question": "Property tax payment steps",
+        "answer": "Keep your Property ID or previous tax receipt ready, verify the assessed built-up area on the municipal portal, and pay via UPI, net banking, or at your Zone Suvidha Kendra before the rebate deadline."
+      },
+      "hi": {
+        "question": "संपत्ति कर भुगतान के चरण",
+        "answer": "अपनी प्रॉपर्टी आईडी या पिछली रसीद तैयार रखें, नगर निगम पोर्टल पर मूल्यांकन सत्यापित करें, और छूट तिथि से पहले UPI, नेट बैंकिंग या सुविधा केंद्र से भुगतान करें।"
+      },
+      "pa": {
+        "question": "ਪ੍ਰਾਪਰਟੀ ਟੈਕਸ ਭੁਗਤਾਨ ਦੇ ਕਦਮ",
+        "answer": "ਆਪਣੀ ਪ੍ਰਾਪਰਟੀ ਆਈਡੀ ਜਾਂ ਪਿਛਲੀ ਰਸੀਦ ਤਿਆਰ ਰੱਖੋ, ਨਗਰ ਨਿਗਮ ਪੋਰਟਲ 'ਤੇ ਵੇਰਵੇ ਚੈੱਕ ਕਰੋ, ਅਤੇ ਛੋਟ ਦੀ ਮਿਤੀ ਤੋਂ ਪਹਿਲਾਂ UPI, ਨੈੱਟ ਬੈਂਕਿੰਗ ਜਾਂ ਸੁਵਿਧਾ ਕੇਂਦਰ ਰਾਹੀਂ ਭੁਗਤਾਨ ਕਰੋ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-005",
+    "faqId": 5,
+    "intentName": "Birth and Death Certificates",
+    "category": "Government Services",
+    "defaultOpen": false,
+    "isShortcut": true,
+    "translations": {
+      "en": {
+        "question": "Apply for a birth certificate",
+        "answer": "Submit the hospital discharge slip, parents' identity proofs, and address verification at the Civil Registration counter or raise a request under Birth and Death Certificates. Standard processing takes up to 5 working days."
+      },
+      "hi": {
+        "question": "जन्म प्रमाणपत्र के लिए आवेदन",
+        "answer": "अस्पताल डिस्चार्ज स्लिप, माता-पिता का पहचान पत्र और पता प्रमाण सिविल पंजीकरण काउंटर पर जमा करें या जन्म/मृत्यु प्रमाणपत्र श्रेणी में अनुरोध दर्ज करें। सामान्य प्रक्रिया में 5 कार्यदिवस लगते हैं।"
+      },
+      "pa": {
+        "question": "ਜਨਮ ਸਰਟੀਫਿਕੇਟ ਲਈ ਅਰਜ਼ੀ",
+        "answer": "ਹਸਪਤਾਲ ਦੀ ਡਿਸਚਾਰਜ ਪਰਚੀ, ਮਾਤਾ-ਪਿਤਾ ਦੇ ਪਛਾਣ ਪੱਤਰ ਅਤੇ ਪਤੇ ਦਾ ਸਬੂਤ ਸਿਵਲ ਰਜਿਸਟ੍ਰੇਸ਼ਨ ਕਾਊਂਟਰ 'ਤੇ ਜਮ੍ਹਾਂ ਕਰੋ। ਆਮ ਤੌਰ 'ਤੇ 5 ਕੰਮਕਾਜੀ ਦਿਨ ਲੱਗਦੇ ਹਨ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-006",
+    "faqId": 6,
+    "intentName": "Duplicate Complaint Linking",
+    "category": "Complaint Registration",
+    "defaultOpen": false,
+    "isShortcut": false,
+    "translations": {
+      "en": {
+        "question": "What happens if another resident already reported the same issue?",
+        "answer": "SmartCivic detects similar open complaints in the same category and ward and lets you link your report to the master tracking ID so staff can prioritize widespread issues faster."
+      },
+      "hi": {
+        "question": "यदि किसी अन्य निवासी ने पहले से वही समस्या दर्ज की है तो क्या होता है?",
+        "answer": "SmartCivic उसी श्रेणी और वार्ड में समान खुली शिकायतों का पता लगाता है और आपकी रिपोर्ट को मुख्य ट्रैकिंग आईडी से जोड़ता है ताकि स्टाफ इसे प्राथमिकता दे सके।"
+      },
+      "pa": {
+        "question": "ਜੇਕਰ ਕਿਸੇ ਹੋਰ ਵਾਸੀ ਨੇ ਪਹਿਲਾਂ ਹੀ ਉਹੀ ਸਮੱਸਿਆ ਦਰਜ ਕੀਤੀ ਹੋਵੇ ਤਾਂ ਕੀ ਹੁੰਦਾ ਹੈ?",
+        "answer": "SmartCivic ਉਸੇ ਸ਼੍ਰੇਣੀ ਅਤੇ ਵਾਰਡ ਵਿੱਚ ਮਿਲਦੀਆਂ-ਜੁਲਦੀਆਂ ਸ਼ਿਕਾਇਤਾਂ ਦੀ ਪਛਾਣ ਕਰਦਾ ਹੈ ਅਤੇ ਤੁਹਾਡੀ ਰਿਪੋਰਟ ਨੂੰ ਮੁੱਖ ਟ੍ਰੈਕਿੰਗ ਆਈਡੀ ਨਾਲ ਜੋੜ ਦਿੰਦਾ ਹੈ।"
+      }
+    }
+  },
+  {
+    "id": "FAQ-007",
+    "faqId": 7,
+    "intentName": "Municipal Working Hours",
+    "category": "General Information",
+    "defaultOpen": false,
+    "isShortcut": false,
+    "translations": {
+      "en": {
+        "question": "What are the Ward Office working hours and helpline?",
+        "answer": "Ward Offices operate Monday to Saturday, 9:00 AM to 5:00 PM. For urgent water or electricity faults, call the toll-free Civic Helpline at 1800-180-2121."
+      },
+      "hi": {
+        "question": "वार्ड कार्यालय के कार्य समय और हेल्पलाइन क्या हैं?",
+        "answer": "वार्ड कार्यालय सोमवार से शनिवार, सुबह 9:00 बजे से शाम 5:00 बजे तक खुले रहते हैं। आपातकालीन सहायता के लिए टोल-फ्री नंबर 1800-180-2121 पर कॉल करें।"
+      },
+      "pa": {
+        "question": "ਵਾਰਡ ਦਫ਼ਤਰ ਦਾ ਸਮਾਂ ਅਤੇ ਹੈਲਪਲਾਈਨ ਕੀ ਹੈ?",
+        "answer": "ਵਾਰਡ ਦਫ਼ਤਰ ਸੋਮਵਾਰ ਤੋਂ ਸ਼ਨੀਵਾਰ, ਸਵੇਰੇ 9:00 ਵਜੇ ਤੋਂ ਸ਼ਾਮ 5:00 ਵਜੇ ਤੱਕ ਖੁੱਲ੍ਹੇ ਰਹਿੰਦੇ ਹਨ। ਐਮਰਜੈਂਸੀ ਲਈ 1800-180-2121 'ਤੇ ਕਾਲ ਕਰੋ।"
+      }
+    }
+  }
+]

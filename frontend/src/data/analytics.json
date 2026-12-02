@@ -1,0 +1,34 @@
+{
+  "kpis": {
+    "total": 248,
+    "newCount": 7,
+    "pending": 31,
+    "inProgress": 54,
+    "resolved": 156
+  },
+  "byCategory": [
+    { "label": "Water", "count": 62, "percentage": 90 },
+    { "label": "Roads", "count": 55, "percentage": 80 },
+    { "label": "Electricity", "count": 41, "percentage": 60 },
+    { "label": "Sanitation", "count": 38, "percentage": 55 }
+  ],
+  "statusDistribution": [
+    { "label": "Resolved", "count": 156, "percentage": 100 },
+    { "label": "In Progress", "count": 54, "percentage": 35 },
+    { "label": "Pending", "count": 31, "percentage": 20 },
+    { "label": "Rejected", "count": 7, "percentage": 5 }
+  ],
+  "sixMonthTrend": [
+    { "month": "Jun", "count": 30 },
+    { "month": "Jul", "count": 38 },
+    { "month": "Aug", "count": 35 },
+    { "month": "Sep", "count": 48 },
+    { "month": "Oct", "count": 55 },
+    { "month": "Nov", "count": 62 }
+  ],
+  "priorityOverview": {
+    "High": 9,
+    "Medium": 34,
+    "Low": 42
+  }
+}

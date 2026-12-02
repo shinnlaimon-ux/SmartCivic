@@ -1,0 +1,497 @@
+[
+  {
+    "id": "SC-2026-00418",
+    "trackingId": "SC-2026-00418",
+    "sessionId": "sess_9f4a21c8e01",
+    "categoryId": 7,
+    "category": "Public Safety",
+    "staffId": null,
+    "title": "Broken bench in park",
+    "description": "Wooden slats on the main park bench near gate 2 are broken and have exposed nails.",
+    "wardLocation": "Ward 12 · Model Town Park",
+    "location": "Model Town Park, Gate 2, Ludhiana",
+    "mediaUrl": null,
+    "status": "Submitted",
+    "dbStatus": "Open",
+    "priority": "Low",
+    "officerTier": 1,
+    "slaHours": 48,
+    "submittedAt": "2026-11-04T09:15:00Z",
+    "submittedLabel": "4 Nov 2026",
+    "updatedAt": "2026-11-04T09:15:00Z",
+    "updatedLabel": "Today",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "+91 98765 43210"
+    },
+    "assignedOfficer": null,
+    "attachments": [],
+    "linkedComplaints": [],
+    "internalRemark": "",
+    "staffResponse": "Complaint received and queued for ward inspection.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "4 Nov, 09:15",
+        "note": "Registered by citizen via portal",
+        "completed": true
+      },
+      {
+        "stage": "Under Review",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      },
+      {
+        "stage": "Work in Progress",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00417",
+    "trackingId": "SC-2026-00417",
+    "sessionId": "sess_8c3b19d4a22",
+    "categoryId": 2,
+    "category": "Water Supply",
+    "staffId": 1,
+    "title": "Burst pipe, Block C",
+    "description": "Burst pipe near Block C, water leaking since morning and flooding the lane.",
+    "wardLocation": "Ward 12 · Block C",
+    "location": "Block C, Model Town, Ludhiana",
+    "mediaUrl": "/uploads/pipe.jpg",
+    "status": "Under Review",
+    "dbStatus": "Open",
+    "priority": "High",
+    "officerTier": 1,
+    "slaHours": 24,
+    "submittedAt": "2026-11-03T07:40:00Z",
+    "submittedLabel": "3 Nov 2026",
+    "updatedAt": "2026-11-04T08:30:00Z",
+    "updatedLabel": "1 day ago",
+    "citizen": {
+      "name": "Sunita Devi",
+      "shortName": "S. Devi",
+      "contact": "+91 98140 22319"
+    },
+    "assignedOfficer": {
+      "staffId": 1,
+      "name": "Ravinder Kaur",
+      "shortName": "R. Kaur",
+      "department": "Water Supply & Sewerage Department"
+    },
+    "attachments": [
+      { "name": "pipe.jpg", "size": "1.8 MB" }
+    ],
+    "linkedComplaints": [
+      {
+        "linkId": 101,
+        "trackingId": "SC-2026-00417",
+        "similarityScore": 0.914,
+        "citizenContact": "+91 98720 11044",
+        "linkedTime": "2026-11-03T09:12:00Z"
+      },
+      {
+        "linkId": 102,
+        "trackingId": "SC-2026-00417",
+        "similarityScore": 0.876,
+        "citizenContact": "resident.c4@example.com",
+        "linkedTime": "2026-11-03T10:05:00Z"
+      }
+    ],
+    "internalRemark": "High-priority leak verified by ward supervisor. Dispatching plumbing crew.",
+    "staffResponse": "Water supply inspection team is reviewing the main valve shutdown window.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "3 Nov, 07:40",
+        "note": "Photo evidence attached",
+        "completed": true
+      },
+      {
+        "stage": "Under Review",
+        "timestamp": "Now",
+        "note": "Assigned to R. Kaur · 2 duplicate reports linked",
+        "completed": true
+      },
+      {
+        "stage": "Work in Progress",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00412",
+    "trackingId": "SC-2026-00412",
+    "sessionId": "sess_7a1e55b8f09",
+    "categoryId": 3,
+    "category": "Electricity",
+    "staffId": 1,
+    "title": "Streetlight not working",
+    "description": "Light near the park gate has been off for a week. The road is unsafe after dark.",
+    "wardLocation": "Ward 12 · Model Town",
+    "location": "Model Town, Ludhiana",
+    "mediaUrl": "/uploads/light.jpg",
+    "status": "In Progress",
+    "dbStatus": "In Progress",
+    "priority": "Medium",
+    "officerTier": 1,
+    "slaHours": 48,
+    "submittedAt": "2026-10-12T10:14:00Z",
+    "submittedLabel": "12 Oct 2026",
+    "updatedAt": "2026-11-02T11:20:00Z",
+    "updatedLabel": "2 days ago",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "+91 98765 43210"
+    },
+    "assignedOfficer": {
+      "staffId": 1,
+      "name": "Ravinder Kaur",
+      "shortName": "R. Kaur",
+      "department": "Electrical & Streetlight Department"
+    },
+    "attachments": [
+      { "name": "light.jpg", "size": "1.2 MB" },
+      { "name": "bill.pdf", "size": "340 KB" }
+    ],
+    "linkedComplaints": [
+      {
+        "linkId": 98,
+        "trackingId": "SC-2026-00412",
+        "similarityScore": 0.892,
+        "citizenContact": "+91 98155 77102",
+        "linkedTime": "2026-10-13T18:20:00Z"
+      }
+    ],
+    "internalRemark": "Replacement LED fixture issued from central store.",
+    "staffResponse": "Technician visit booked for 6 Nov. We will update you after repair.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "12 Oct, 10:14",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "Under Review",
+        "timestamp": "13 Oct, 09:30",
+        "note": "Verified location",
+        "completed": true
+      },
+      {
+        "stage": "Assigned to Department",
+        "timestamp": "15 Oct",
+        "note": "Electrical Dept.",
+        "completed": true
+      },
+      {
+        "stage": "Work in Progress",
+        "timestamp": "2 Nov",
+        "note": "Technician booked",
+        "completed": true
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00397",
+    "trackingId": "SC-2026-00397",
+    "sessionId": "sess_6e2c44d1b18",
+    "categoryId": 2,
+    "category": "Water Supply",
+    "staffId": 2,
+    "title": "No water supply, Block C",
+    "description": "Low water pressure and zero morning supply in Block C lanes 4 and 5 for the past two days.",
+    "wardLocation": "Ward 12 · Block C",
+    "location": "Block C, Lane 4, Model Town, Ludhiana",
+    "mediaUrl": null,
+    "status": "Under Review",
+    "dbStatus": "Open",
+    "priority": "High",
+    "officerTier": 2,
+    "slaHours": 24,
+    "submittedAt": "2026-10-12T08:05:00Z",
+    "submittedLabel": "12 Oct 2026",
+    "updatedAt": "2026-11-02T14:10:00Z",
+    "updatedLabel": "2 days ago",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "+91 98765 43210"
+    },
+    "assignedOfficer": {
+      "staffId": 2,
+      "name": "Aman Sharma",
+      "shortName": "A. Sharma",
+      "department": "Water Supply & Sewerage Department"
+    },
+    "attachments": [],
+    "linkedComplaints": [],
+    "internalRemark": "Escalated to Tier 2 due to SLA threshold.",
+    "staffResponse": "Checking booster pump pressure schedule for Block C.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "12 Oct, 08:05",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "Under Review",
+        "timestamp": "12 Oct, 14:30",
+        "note": "Assigned to A. Sharma",
+        "completed": true
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "Pending",
+        "note": "",
+        "completed": false
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00371",
+    "trackingId": "SC-2026-00371",
+    "sessionId": "sess_5d0a11c3e07",
+    "categoryId": 4,
+    "category": "Sanitation and Waste Management",
+    "staffId": 1,
+    "title": "Garbage not collected",
+    "description": "Door-to-door garbage collection van missed Sarabha Nagar Lane 3 for four consecutive days.",
+    "wardLocation": "Ward 14 · Sarabha Nagar",
+    "location": "Sarabha Nagar, Lane 3, Ludhiana",
+    "mediaUrl": "/uploads/waste.jpg",
+    "status": "Resolved",
+    "dbStatus": "Resolved",
+    "priority": "Low",
+    "officerTier": 1,
+    "slaHours": 24,
+    "submittedAt": "2026-09-28T09:00:00Z",
+    "submittedLabel": "28 Sep 2026",
+    "updatedAt": "2026-10-05T16:45:00Z",
+    "updatedLabel": "5 Oct 2026",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "+91 98765 43210"
+    },
+    "assignedOfficer": {
+      "staffId": 1,
+      "name": "Ravinder Kaur",
+      "shortName": "R. Kaur",
+      "department": "Sanitation & Waste Management Department"
+    },
+    "attachments": [
+      { "name": "waste.jpg", "size": "980 KB" }
+    ],
+    "linkedComplaints": [],
+    "internalRemark": "Route supervisor reassigned spare collection tipper.",
+    "staffResponse": "Sanitation crew cleared the lane and restored daily morning pickup.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "28 Sep, 09:00",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "Assigned to Department",
+        "timestamp": "29 Sep, 10:00",
+        "note": "Sanitation Dept.",
+        "completed": true
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "5 Oct, 16:45",
+        "note": "Collection restored",
+        "completed": true
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00355",
+    "trackingId": "SC-2026-00355",
+    "sessionId": "sess_4b8f90a2d05",
+    "categoryId": 1,
+    "category": "Roads and Infrastructure",
+    "staffId": 2,
+    "title": "Pothole near school gate",
+    "description": "Deep pothole outside the primary school gate causes waterlogging during rain.",
+    "wardLocation": "Ward 10 · Civil Lines",
+    "location": "Govt. Primary School Gate, Civil Lines, Ludhiana",
+    "mediaUrl": null,
+    "status": "Rejected",
+    "dbStatus": "Resolved",
+    "priority": "Medium",
+    "officerTier": 1,
+    "slaHours": 72,
+    "submittedAt": "2026-09-20T11:30:00Z",
+    "submittedLabel": "20 Sep 2026",
+    "updatedAt": "2026-09-24T15:10:00Z",
+    "updatedLabel": "24 Sep 2026",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "+91 98765 43210"
+    },
+    "assignedOfficer": {
+      "staffId": 2,
+      "name": "Aman Sharma",
+      "shortName": "A. Sharma",
+      "department": "Public Works & Roads Department"
+    },
+    "attachments": [],
+    "linkedComplaints": [],
+    "internalRemark": "Stretch falls under State PWD highway maintenance jurisdiction.",
+    "staffResponse": "This road stretch is maintained by State PWD; forwarded reference PWD-2026-881.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "20 Sep, 11:30",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "Under Review",
+        "timestamp": "22 Sep, 11:00",
+        "note": "Jurisdiction check",
+        "completed": true
+      },
+      {
+        "stage": "Rejected",
+        "timestamp": "24 Sep, 15:10",
+        "note": "Outside municipal boundary (forwarded to PWD)",
+        "completed": true
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00342",
+    "trackingId": "SC-2026-00342",
+    "sessionId": "sess_3a7e12c0f02",
+    "categoryId": 5,
+    "category": "Property Tax",
+    "staffId": 3,
+    "title": "Property tax receipt mismatch",
+    "description": "Online property tax assessment shows incorrect built-up area for Plot 44-B.",
+    "wardLocation": "Ward 12 · Model Town",
+    "location": "Plot 44-B, Model Town, Ludhiana",
+    "mediaUrl": null,
+    "status": "In Progress",
+    "dbStatus": "In Progress",
+    "priority": "Medium",
+    "officerTier": 1,
+    "slaHours": 96,
+    "submittedAt": "2026-09-14T13:20:00Z",
+    "submittedLabel": "14 Sep 2026",
+    "updatedAt": "2026-09-18T10:00:00Z",
+    "updatedLabel": "18 Sep 2026",
+    "citizen": {
+      "name": "Gurpreet Singh",
+      "shortName": "G. Singh",
+      "contact": "gurpreet@example.com"
+    },
+    "assignedOfficer": {
+      "staffId": 3,
+      "name": "Harpreet Gill",
+      "shortName": "H. Gill",
+      "department": "Property Tax & Revenue Department"
+    },
+    "attachments": [
+      { "name": "tax-slip.pdf", "size": "420 KB" }
+    ],
+    "linkedComplaints": [],
+    "internalRemark": "Cross-checking GIS survey measurements.",
+    "staffResponse": "Revenue clerk is verifying your previous assessment slip.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "14 Sep, 13:20",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "In Progress",
+        "timestamp": "18 Sep, 10:00",
+        "note": "GIS record verification",
+        "completed": true
+      }
+    ]
+  },
+  {
+    "id": "SC-2026-00329",
+    "trackingId": "SC-2026-00329",
+    "sessionId": "sess_2c4d99b1a01",
+    "categoryId": 6,
+    "category": "Birth and Death Certificates",
+    "staffId": 3,
+    "title": "Birth certificate spelling correction",
+    "description": "Requesting correction in parent surname spelling on certificate issued last month.",
+    "wardLocation": "Ward 12 · Model Town",
+    "location": "Civil Registration Counter, Zone B",
+    "mediaUrl": null,
+    "status": "Resolved",
+    "dbStatus": "Resolved",
+    "priority": "Low",
+    "officerTier": 1,
+    "slaHours": 120,
+    "submittedAt": "2026-09-02T10:45:00Z",
+    "submittedLabel": "2 Sep 2026",
+    "updatedAt": "2026-09-06T12:15:00Z",
+    "updatedLabel": "6 Sep 2026",
+    "citizen": {
+      "name": "Mohan Ali",
+      "shortName": "M. Ali",
+      "contact": "+91 98111 44556"
+    },
+    "assignedOfficer": {
+      "staffId": 3,
+      "name": "Harpreet Gill",
+      "shortName": "H. Gill",
+      "department": "Civil Registration Department"
+    },
+    "attachments": [],
+    "linkedComplaints": [],
+    "internalRemark": "Gazette affidavit verified.",
+    "staffResponse": "Updated birth certificate is ready for download.",
+    "timeline": [
+      {
+        "stage": "Submitted",
+        "timestamp": "2 Sep, 10:45",
+        "note": "",
+        "completed": true
+      },
+      {
+        "stage": "Resolved",
+        "timestamp": "6 Sep, 12:15",
+        "note": "Amended copy issued",
+        "completed": true
+      }
+    ]
+  }
+]
