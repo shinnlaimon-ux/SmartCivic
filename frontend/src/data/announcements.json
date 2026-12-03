@@ -1,0 +1,104 @@
+[
+  {
+    "id": "ANN-2026-001",
+    "title": "New water supply timings from 10 November",
+    "shortTitle": "Water timings",
+    "category": "Water",
+    "status": "Published",
+    "isFeatured": true,
+    "department": "Public Works Department",
+    "departmentShort": "Public Works",
+    "publishedDate": "2 Nov 2026",
+    "summary": "Morning and evening municipal water supply slots will shift by 30 minutes starting 10 November across Ward 12.",
+    "fullContent": "Starting 10 November 2026, morning water supply in Model Town and adjoining blocks will run from 5:30 AM to 8:30 AM, and evening supply from 5:30 PM to 7:30 PM. Residents are requested to keep overhead tank valves open during these hours. For emergency tanker requests, call 1800-180-2121.",
+    "attachments": [
+      { "name": "water-schedule-nov.pdf", "size": "210 KB" }
+    ],
+    "targetAudience": "All citizens",
+    "relatedIds": ["ANN-2026-002", "ANN-2026-003"]
+  },
+  {
+    "id": "ANN-2026-002",
+    "title": "Road repair on Ferozepur Road",
+    "shortTitle": "Road repair",
+    "category": "Roads",
+    "status": "Published",
+    "isFeatured": false,
+    "department": "Public Works",
+    "departmentShort": "Public Works",
+    "publishedDate": "2 Nov 2026",
+    "summary": "Short summary of the update for residents regarding resurfacing near Bharat Nagar Chowk.",
+    "fullContent": "Resurfacing and pothole patching along Ferozepur Road (Bharat Nagar Chowk to Model Town Link Road) will take place between 10:00 PM and 5:00 AM from 5 Nov to 12 Nov. Single-lane diversion signs will be posted. Contact Ward Engineering Desk (Ext. 408) for local access queries.",
+    "attachments": [
+      { "name": "notice.pdf", "size": "480 KB" }
+    ],
+    "targetAudience": "All citizens",
+    "relatedIds": ["ANN-2026-001", "ANN-2026-003"]
+  },
+  {
+    "id": "ANN-2026-003",
+    "title": "Free health camp this Sunday",
+    "shortTitle": "Health camp",
+    "category": "Health",
+    "status": "Published",
+    "isFeatured": false,
+    "department": "Health Dept.",
+    "departmentShort": "Health Dept.",
+    "publishedDate": "2 Nov 2026",
+    "summary": "Short summary of the update for residents for general checkups and vaccination.",
+    "fullContent": "Municipal Health Department is organizing a free preventive health & eye screening camp at Model Town Community Centre this Sunday from 9:00 AM to 2:00 PM. Carry your Aadhaar or municipal ward ID for registration.",
+    "attachments": [
+      { "name": "health-camp-flyer.pdf", "size": "315 KB" }
+    ],
+    "targetAudience": "Ward 12",
+    "relatedIds": ["ANN-2026-001", "ANN-2026-002"]
+  },
+  {
+    "id": "ANN-2026-004",
+    "title": "Property tax deadline extended",
+    "shortTitle": "Property tax rebate",
+    "category": "Services",
+    "status": "Published",
+    "isFeatured": false,
+    "department": "Revenue Dept.",
+    "departmentShort": "Revenue Dept.",
+    "publishedDate": "2 Nov 2026",
+    "summary": "Short summary of the update for residents regarding the 10% early-payment rebate.",
+    "fullContent": "The municipal corporation has extended the 10% rebate window on annual residential property tax payments until 30 November 2026. Citizens can pay online or at the Zone B Suvidha Kendra Monday to Saturday, 9:00 AM to 4:00 PM.",
+    "attachments": [],
+    "targetAudience": "All citizens",
+    "relatedIds": ["ANN-2026-001"]
+  },
+  {
+    "id": "ANN-2026-005",
+    "title": "Ward 12 cleanliness drive & e-waste collection",
+    "shortTitle": "Cleanliness drive",
+    "category": "Events",
+    "status": "Draft",
+    "isFeatured": false,
+    "department": "Sanitation Dept.",
+    "departmentShort": "Sanitation Dept.",
+    "publishedDate": "—",
+    "summary": "Weekend community drive for segregated e-waste and garden waste collection.",
+    "fullContent": "Proposed community cleanliness and e-waste drop-off drive at Model Town Park parking lot next Saturday from 8:00 AM to 12:00 PM.",
+    "attachments": [],
+    "targetAudience": "Ward 12",
+    "relatedIds": []
+  },
+  {
+    "id": "ANN-2026-006",
+    "title": "Monsoon drain desilting schedule",
+    "shortTitle": "Drain desilting",
+    "category": "Water",
+    "status": "Draft",
+    "isFeatured": false,
+    "department": "Public Works",
+    "departmentShort": "Public Works",
+    "publishedDate": "—",
+    "summary": "Internal inspection schedule for stormwater drains in Blocks A, B, and C.",
+    "fullContent": "Draft schedule for pre-winter stormwater drain inspection and desilting across Blocks A, B, and C.",
+    "attachments": [],
+    "targetAudience": "Staff only",
+    "relatedIds": []
+  }
+]

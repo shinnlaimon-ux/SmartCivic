@@ -1,0 +1,122 @@
+{
+  "serviceCategories": [
+    {
+      "categoryId": 1,
+      "categoryName": "Roads and Infrastructure",
+      "shortLabel": "Roads",
+      "departmentName": "Public Works & Roads Department",
+      "slaHours": 72
+    },
+    {
+      "categoryId": 2,
+      "categoryName": "Water Supply",
+      "shortLabel": "Water",
+      "departmentName": "Water Supply & Sewerage Department",
+      "slaHours": 24
+    },
+    {
+      "categoryId": 3,
+      "categoryName": "Electricity",
+      "shortLabel": "Electricity",
+      "departmentName": "Electrical & Streetlight Department",
+      "slaHours": 48
+    },
+    {
+      "categoryId": 4,
+      "categoryName": "Sanitation and Waste Management",
+      "shortLabel": "Sanitation",
+      "departmentName": "Sanitation & Waste Management Department",
+      "slaHours": 24
+    },
+    {
+      "categoryId": 5,
+      "categoryName": "Property Tax",
+      "shortLabel": "Property Tax",
+      "departmentName": "Property Tax & Revenue Department",
+      "slaHours": 96
+    },
+    {
+      "categoryId": 6,
+      "categoryName": "Birth and Death Certificates",
+      "shortLabel": "Certificates",
+      "departmentName": "Civil Registration Department",
+      "slaHours": 120
+    },
+    {
+      "categoryId": 7,
+      "categoryName": "Public Safety",
+      "shortLabel": "Safety",
+      "departmentName": "Municipal Safety & Parks Department",
+      "slaHours": 48
+    },
+    {
+      "categoryId": 8,
+      "categoryName": "Healthcare",
+      "shortLabel": "Health",
+      "departmentName": "Municipal Health Department",
+      "slaHours": 24
+    },
+    {
+      "categoryId": 9,
+      "categoryName": "Education",
+      "shortLabel": "Education",
+      "departmentName": "Municipal Education Department",
+      "slaHours": 72
+    },
+    {
+      "categoryId": 10,
+      "categoryName": "Other",
+      "shortLabel": "Other",
+      "departmentName": "General Ward Administration",
+      "slaHours": 72
+    }
+  ],
+  "statuses": [
+    { "key": "Submitted", "dbStatus": "Open", "badge": "sub" },
+    { "key": "Under Review", "dbStatus": "Open", "badge": "rev" },
+    { "key": "In Progress", "dbStatus": "In Progress", "badge": "prg" },
+    { "key": "Overdue", "dbStatus": "Overdue", "badge": "rej" },
+    { "key": "Resolved", "dbStatus": "Resolved", "badge": "res" },
+    { "key": "Rejected", "dbStatus": "Resolved", "badge": "rej" },
+    { "key": "Published", "dbStatus": "Published", "badge": "res" },
+    { "key": "Draft", "dbStatus": "Draft", "badge": "sub" }
+  ],
+  "priorities": ["High", "Medium", "Low"],
+  "languages": [
+    { "code": "en", "dbCode": "EN", "label": "English" },
+    { "code": "hi", "dbCode": "HI", "label": "हिन्दी" },
+    { "code": "pa", "dbCode": "PA", "label": "ਪੰਜਾਬੀ" }
+  ],
+  "faqCategories": [
+    "All",
+    "Complaint Registration",
+    "Complaint Tracking",
+    "Account and Profile",
+    "Government Services",
+    "General Information"
+  ],
+  "announcementCategories": ["All", "Water", "Roads", "Health", "Events", "Services"],
+  "targetAudiences": ["All citizens", "Ward 12", "Staff only"],
+  "citizenNavLinks": [
+    { "to": "/", "labelKey": "nav.home" },
+    { "to": "/register", "labelKey": "nav.registerComplaint" },
+    { "to": "/complaints", "labelKey": "nav.myComplaints" },
+    { "to": "/faq", "labelKey": "nav.faq" },
+    { "to": "/announcements", "labelKey": "nav.announcements" },
+    { "to": "/profile", "labelKey": "nav.profile" }
+  ],
+  "mobileNavLinks": [
+    { "to": "/", "labelKey": "nav.home" },
+    { "to": "/register", "labelKey": "nav.registerShort" },
+    { "to": "/complaints", "labelKey": "nav.complaintsShort" },
+    { "to": "/faq", "labelKey": "nav.faq" },
+    { "to": "/announcements", "labelKey": "nav.newsShort" },
+    { "to": "/profile", "labelKey": "nav.profile" }
+  ],
+  "staffNavLinks": [
+    { "to": "/staff", "labelKey": "nav.dashboard" },
+    { "to": "/staff/complaints", "labelKey": "nav.complaintManagement" },
+    { "to": "/staff/announcements", "labelKey": "nav.announcements" },
+    { "to": "/staff/profile", "labelKey": "nav.profile" }
+  ]
+}

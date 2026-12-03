@@ -1,0 +1,73 @@
+{
+  "citizen": {
+    "id": "CIT-1001",
+    "fullName": "Gurpreet Singh",
+    "firstName": "Gurpreet",
+    "initials": "GS",
+    "email": "gurpreet@example.com",
+    "phone": "+91 98xxx xxxxx",
+    "preferredLanguage": "en",
+    "address": "Model Town, Ludhiana, Punjab",
+    "ward": "Ward 12 · Model Town",
+    "emailUpdates": true,
+    "smsUpdates": true,
+    "themePreference": "Light",
+    "passwordNote": "Password changed 3 months ago."
+  },
+  "staff": {
+    "staffId": "STF-0142",
+    "numericStaffId": 1,
+    "firebaseUid": "fb_uid_staff_0142",
+    "categoryId": 3,
+    "fullName": "Ravinder Kaur",
+    "firstName": "Ravinder",
+    "initials": "RK",
+    "department": "Electrical Department",
+    "designation": "Ward Officer",
+    "tierLevel": 1,
+    "email": "r.kaur@ward.gov.in",
+    "phone": "+91 98xxx xxxxx",
+    "newComplaintAlerts": true,
+    "preferredLanguage": "en",
+    "themePreference": "Light",
+    "lastLoginNote": "Last login: today, 09:12. Password changed 2 months ago."
+  },
+  "staffOfficers": [
+    {
+      "staffId": 1,
+      "staffCode": "STF-0142",
+      "firebaseUid": "fb_uid_staff_0142",
+      "categoryId": 3,
+      "officerName": "Ravinder Kaur",
+      "shortName": "R. Kaur",
+      "email": "r.kaur@ward.gov.in",
+      "department": "Electrical & Streetlight Department",
+      "designation": "Ward Officer",
+      "tierLevel": 1
+    },
+    {
+      "staffId": 2,
+      "staffCode": "STF-0188",
+      "firebaseUid": "fb_uid_staff_0188",
+      "categoryId": 2,
+      "officerName": "Aman Sharma",
+      "shortName": "A. Sharma",
+      "email": "a.sharma@ward.gov.in",
+      "department": "Water Supply & Sewerage Department",
+      "designation": "Junior Engineer",
+      "tierLevel": 2
+    },
+    {
+      "staffId": 3,
+      "staffCode": "STF-0205",
+      "firebaseUid": "fb_uid_staff_0205",
+      "categoryId": 5,
+      "officerName": "Harpreet Gill",
+      "shortName": "H. Gill",
+      "email": "h.gill@ward.gov.in",
+      "department": "Property Tax & Revenue Department",
+      "designation": "Revenue Inspector",
+      "tierLevel": 1
+    }
+  ]
+}
