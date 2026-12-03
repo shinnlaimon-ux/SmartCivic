@@ -1,0 +1,1 @@
+# SmartCivic FastAPI Backend package

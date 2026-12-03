@@ -4,11 +4,12 @@ import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { FilterChip } from '../../components/common/FilterChip';
 import { FormField } from '../../components/common/FormField';
-import { useData } from '../../context/useAppContexts';
+import { useAuth, useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
 
 export function FaqPage() {
   const { t, language } = useTranslation();
+  const { isAuthenticated } = useAuth();
   const { faqs, config, faqFeedback, submitFaqFeedback } = useData();
 
   const [query, setQuery] = useState('');
@@ -33,7 +34,7 @@ export function FaqPage() {
     return (
       tr?.question?.toLowerCase().includes(q) ||
       tr?.answer?.toLowerCase().includes(q) ||
-      item.intentName?.toLowerCase().includes(q)
+      item.intent_name?.toLowerCase().includes(q)
     );
   });
 
@@ -72,7 +73,7 @@ export function FaqPage() {
             key={faq.id}
             question={localized?.question}
             answer={localized?.answer}
-            defaultOpen={faq.defaultOpen}
+            defaultOpen={faq.default_open}
             feedback={faqFeedback[faq.id]}
             onFeedback={(helpful) => submitFaqFeedback(faq.id, helpful)}
           />
@@ -83,9 +84,11 @@ export function FaqPage() {
         <h3>{t('faq.noAnswerTitle')}</h3>
         <p>{t('faq.noAnswerBody')}</p>
         <div className="row" style={{ justifyContent: 'flex-start' }}>
-          <Button to="/register">{t('home.registerCta')}</Button>
-          <Button variant="secondary" to="/profile">
-            {t('faq.contactSupport')}
+          <Button to={isAuthenticated ? '/register' : '/login'}>
+            {t('home.registerCta')}
+          </Button>
+          <Button variant="secondary" to={isAuthenticated ? '/profile' : '/signup'}>
+            {isAuthenticated ? t('faq.contactSupport') : 'Create an Account'}
           </Button>
         </div>
       </Card>

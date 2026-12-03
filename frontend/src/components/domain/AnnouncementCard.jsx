@@ -8,17 +8,13 @@ export function AnnouncementCard({ announcement, onReadMore }) {
 
   return (
     <Card>
-      <div className="img" role="img" aria-label={`Photo: ${announcement.title}`}>
-        Photo
-      </div>
       <div>
         <StatusBadge status="Submitted" label={announcement.category} />
       </div>
       <h3>{announcement.title}</h3>
       <p>{announcement.summary}</p>
       <p>
-        {announcement.departmentShort || announcement.department} ·{' '}
-        {announcement.publishedDate}
+        {announcement.department} · {announcement.published_date}
       </p>
       <Button variant="secondary" onClick={() => onReadMore(announcement)}>
         {t('common.readMore')}

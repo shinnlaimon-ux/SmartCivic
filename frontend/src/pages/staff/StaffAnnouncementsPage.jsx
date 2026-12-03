@@ -30,50 +30,43 @@ export function StaffAnnouncementsPage() {
     return true;
   });
 
-  const handleConfirmAction = () => {
+  const handleConfirmAction = async () => {
     if (!pendingAction) return;
     const { type, item } = pendingAction;
     if (type === 'delete') {
-      deleteAnnouncement(item.id);
+      await deleteAnnouncement(item.id);
       if (editingItem?.id === item.id) setEditingItem(null);
       if (previewItem?.id === item.id) setPreviewItem(null);
     } else if (type === 'publish') {
-      updateAnnouncement(item.id, {
-        status: 'Published',
-        publishedDate:
-          item.publishedDate === '—' ? 'Today' : item.publishedDate,
-      });
+      await updateAnnouncement(item.id, { status: 'Published' });
     } else if (type === 'unpublish') {
-      updateAnnouncement(item.id, { status: 'Draft', publishedDate: '—' });
+      await updateAnnouncement(item.id, { status: 'Draft' });
     }
     setPendingAction(null);
   };
 
-  const handleSaveForm = (payload) => {
+  const handleSaveForm = async (payload) => {
     if (payload.id) {
-      updateAnnouncement(payload.id, {
+      await updateAnnouncement(payload.id, {
         title: payload.title,
-        shortTitle: payload.title.slice(0, 28),
         category: payload.category,
         summary: payload.summary,
         fullContent: payload.fullContent,
-        publishedDate:
-          payload.status === 'Published' ? payload.publishedDate : '—',
+        publishedDate: payload.publishedDate,
         targetAudience: payload.targetAudience,
-        attachments: payload.attachments,
         status: payload.status,
       });
       setEditingItem(null);
     } else {
-      createAnnouncement(payload);
+      await createAnnouncement(payload);
     }
   };
 
   const columns = [
     {
-      key: 'shortTitle',
+      key: 'short_title',
       header: t('staff.title'),
-      render: (r) => r.shortTitle || r.title,
+      render: (r) => r.short_title || r.title,
     },
     { key: 'category', header: t('staff.category') },
     {
@@ -81,7 +74,7 @@ export function StaffAnnouncementsPage() {
       header: t('staff.status'),
       render: (r) => <StatusBadge status={r.status} />,
     },
-    { key: 'publishedDate', header: t('staff.date') },
+    { key: 'published_date', header: t('staff.date') },
     {
       key: 'actions',
       header: t('staff.actions'),
@@ -180,12 +173,7 @@ export function StaffAnnouncementsPage() {
             />
           )}
 
-          {previewItem && (
-            <AnnouncementDetail
-              announcement={previewItem}
-              allAnnouncements={announcements}
-            />
-          )}
+          {previewItem && <AnnouncementDetail announcement={previewItem} />}
         </div>
 
         <AnnouncementForm

@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
-import { AttachmentChip } from '../common/AttachmentChip';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { FormField } from '../common/FormField';
@@ -12,14 +11,22 @@ export function ComplaintInspector({ complaint, onUpdate }) {
   const { t } = useTranslation();
   const { staffOfficers } = useAuth();
   const [nextStatus, setNextStatus] = useState(
-    complaint?.status === 'Submitted' ? 'Under Review' : complaint?.status || 'In Progress'
+    complaint?.status === 'Submitted'
+      ? 'Under Review'
+      : complaint?.status || 'In Progress'
   );
   const [assignedOfficerId, setAssignedOfficerId] = useState(
-    complaint?.staffId ? String(complaint.staffId) : ''
+    complaint?.staff_id ? String(complaint.staff_id) : ''
   );
-  const [internalRemark, setInternalRemark] = useState(complaint?.internalRemark || '');
-  const [publicResponse, setPublicResponse] = useState(complaint?.staffResponse || '');
+  const [internalRemark, setInternalRemark] = useState(
+    complaint?.internal_remark || ''
+  );
+  const [publicResponse, setPublicResponse] = useState(
+    complaint?.staff_response || ''
+  );
   const [feedbackMsg, setFeedbackMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [saving, setSaving] = useState(false);
 
   if (!complaint) {
     return (
@@ -29,49 +36,66 @@ export function ComplaintInspector({ complaint, onUpdate }) {
     );
   }
 
+  const runUpdate = async (patch, successText) => {
+    setSaving(true);
+    setErrorMsg('');
+    setFeedbackMsg('');
+    try {
+      await onUpdate(complaint.id, patch);
+      setFeedbackMsg(successText);
+    } catch (err) {
+      setErrorMsg(err.message || 'Update failed.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
   const handleAssignAndUpdate = () => {
     const officer = staffOfficers.find(
       (o) => String(o.staffId) === String(assignedOfficerId)
     );
-    onUpdate(complaint.id, {
-      status: nextStatus,
-      staffId: officer ? officer.staffId : complaint.staffId,
-      assignedOfficer: officer
-        ? {
-            staffId: officer.staffId,
-            name: officer.officerName,
-            shortName: officer.shortName,
-            department: officer.department,
-          }
-        : complaint.assignedOfficer,
-      internalRemark,
-      staffResponse: publicResponse,
-      timelineNote: officer ? `Assigned to ${officer.shortName}` : internalRemark,
-    });
-    setFeedbackMsg(`Updated ${complaint.id} to ${nextStatus}`);
+    runUpdate(
+      {
+        status: nextStatus,
+        staffId: assignedOfficerId ? Number(assignedOfficerId) : 0,
+        internalRemark,
+        staffResponse: publicResponse,
+        timelineNote: officer
+          ? `Assigned to ${officer.shortName}`
+          : internalRemark || `Status set to ${nextStatus}`,
+      },
+      `Updated ${complaint.id} to ${nextStatus}`
+    );
   };
 
   const handleResolve = () => {
-    onUpdate(complaint.id, {
-      status: 'Resolved',
-      internalRemark,
-      staffResponse: publicResponse || 'Issue resolved by municipal ward team.',
-      timelineNote: 'Marked resolved by staff',
-    });
     setNextStatus('Resolved');
-    setFeedbackMsg(`${complaint.id} marked as Resolved`);
+    runUpdate(
+      {
+        status: 'Resolved',
+        staffId: assignedOfficerId ? Number(assignedOfficerId) : undefined,
+        internalRemark,
+        staffResponse:
+          publicResponse || 'Issue resolved by municipal ward team.',
+        timelineNote: 'Marked resolved by staff',
+      },
+      `${complaint.id} marked as Resolved`
+    );
   };
 
   const handleReject = () => {
-    onUpdate(complaint.id, {
-      status: 'Rejected',
-      internalRemark,
-      staffResponse:
-        publicResponse || 'Complaint closed as outside ward jurisdiction.',
-      timelineNote: internalRemark || 'Rejected with reason',
-    });
     setNextStatus('Rejected');
-    setFeedbackMsg(`${complaint.id} marked as Rejected`);
+    runUpdate(
+      {
+        status: 'Rejected',
+        staffId: assignedOfficerId ? Number(assignedOfficerId) : undefined,
+        internalRemark,
+        staffResponse:
+          publicResponse || 'Complaint closed as outside ward jurisdiction.',
+        timelineNote: internalRemark || 'Rejected with reason',
+      },
+      `${complaint.id} marked as Rejected`
+    );
   };
 
   return (
@@ -81,21 +105,15 @@ export function ComplaintInspector({ complaint, onUpdate }) {
         <StatusBadge status={complaint.status} />
       </div>
       <p>
-        {complaint.citizen?.shortName || complaint.citizen?.name} ·{' '}
+        {complaint.citizen?.short_name || complaint.citizen?.name} ·{' '}
         {complaint.citizen?.contact}
       </p>
       <p style={{ color: 'var(--tx)' }}>{complaint.description}</p>
-      {complaint.linkedComplaints?.length > 0 && (
+      {complaint.linked_complaints_count > 0 && (
         <p style={{ fontSize: 13 }}>
-          <b>{t('details.linkedReports')}:</b> {complaint.linkedComplaints.length}
+          <b>{t('details.linkedReports')}:</b>{' '}
+          {complaint.linked_complaints_count}
         </p>
-      )}
-      {complaint.attachments?.length > 0 && (
-        <div className="row" style={{ justifyContent: 'flex-start' }}>
-          {complaint.attachments.map((att) => (
-            <AttachmentChip key={att.name} name={att.name} size={att.size} />
-          ))}
-        </div>
       )}
       <ComplaintTimeline steps={complaint.timeline} />
 
@@ -150,17 +168,20 @@ export function ComplaintInspector({ complaint, onUpdate }) {
         />
       </FormField>
 
+      {errorMsg && <span className="err">{errorMsg}</span>}
       {feedbackMsg && (
         <div className="ok-msg" role="status">
           {feedbackMsg}
         </div>
       )}
 
-      <Button onClick={handleAssignAndUpdate}>{t('staff.assignAndUpdate')}</Button>
-      <Button variant="secondary" onClick={handleResolve}>
+      <Button disabled={saving} onClick={handleAssignAndUpdate}>
+        {t('staff.assignAndUpdate')}
+      </Button>
+      <Button variant="secondary" disabled={saving} onClick={handleResolve}>
         {t('staff.markResolved')}
       </Button>
-      <Button variant="danger" onClick={handleReject}>
+      <Button variant="danger" disabled={saving} onClick={handleReject}>
         {t('staff.rejectWithReason')}
       </Button>
     </Card>

@@ -1,6 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
-import { loadInitialData } from '../services/dataService';
-import { DataContext } from './useAppContexts';
+import {
+  addComplaintNoteApi,
+  createAnnouncementApi,
+  createComplaintApi,
+  deleteAnnouncementApi,
+  fetchAnnouncements,
+  fetchComplaints,
+  fetchConfig,
+  fetchCurrentUser,
+  fetchDashboardStats,
+  fetchFaqs,
+  getStoredToken,
+  loginAccount,
+  registerAccount,
+  setStoredToken,
+  updateAnnouncementApi,
+  updateComplaintStaffApi,
+  updateProfileApi,
+} from '../services/dataService';
+import { AuthContext, DataContext, useData } from './useAppContexts';
 
 export function DataProvider({ children }) {
   const [loading, setLoading] = useState(true);
@@ -8,30 +26,26 @@ export function DataProvider({ children }) {
   const [complaints, setComplaints] = useState([]);
   const [announcements, setAnnouncements] = useState([]);
   const [faqs, setFaqs] = useState([]);
-  const [users, setUsers] = useState(null);
   const [analytics, setAnalytics] = useState(null);
   const [config, setConfig] = useState(null);
-  const [auditLogs, setAuditLogs] = useState([]);
   const [faqFeedback, setFaqFeedback] = useState({});
   const [globalSearch, setGlobalSearch] = useState('');
 
   useEffect(() => {
     let active = true;
-    loadInitialData()
-      .then((data) => {
+    Promise.all([fetchConfig(), fetchFaqs(), fetchAnnouncements()])
+      .then(([cfg, faqList, annList]) => {
         if (!active) return;
-        setComplaints(data.complaints);
-        setAnnouncements(data.announcements);
-        setFaqs(data.faqs);
-        setUsers(data.users);
-        setAnalytics(data.analytics);
-        setConfig(data.config);
-        setAuditLogs(data.auditLogs);
+        setConfig(cfg);
+        setFaqs(faqList);
+        setAnnouncements(annList);
         setLoading(false);
       })
       .catch((err) => {
         if (!active) return;
-        setError(err.message || 'Unable to load SmartCivic data');
+        setError(
+          err.message || 'Unable to connect to SmartCivic FastAPI backend.'
+        );
         setLoading(false);
       });
     return () => {
@@ -39,180 +53,103 @@ export function DataProvider({ children }) {
     };
   }, []);
 
-  const addComplaint = useCallback(
-    (payload) => {
-      const nextNum = 419 + complaints.length;
-      const trackingId = `SC-2026-00${nextNum}`;
-      const categoryObj = (config?.serviceCategories || []).find(
-        (c) => c.categoryName === payload.category
-      );
-      const nowIso = new Date().toISOString();
-      const newRecord = {
-        id: trackingId,
-        trackingId,
-        sessionId: `sess_${Date.now().toString(36)}`,
-        categoryId: categoryObj?.categoryId ?? 10,
-        category: payload.category,
-        staffId: null,
-        title: payload.title.trim(),
-        description: payload.description.trim(),
-        wardLocation: payload.location.trim(),
-        location: payload.location.trim(),
-        mediaUrl: payload.attachments?.[0]?.name || null,
-        status: 'Submitted',
-        dbStatus: 'Open',
-        priority: 'Medium',
-        officerTier: 1,
-        slaHours: categoryObj?.slaHours ?? 72,
-        submittedAt: nowIso,
-        submittedLabel: 'Today',
-        updatedAt: nowIso,
-        updatedLabel: 'Today',
-        citizen: {
-          name: users?.citizen?.fullName || 'Gurpreet Singh',
-          shortName: 'G. Singh',
-          contact: payload.contact.trim(),
-        },
-        assignedOfficer: null,
-        attachments: payload.attachments || [],
-        linkedComplaints: [],
-        internalRemark: '',
-        staffResponse: 'Complaint received and queued for ward review.',
-        timeline: [
-          {
-            stage: 'Submitted',
-            timestamp: 'Just now',
-            note: 'Registered by citizen via portal',
-            completed: true,
-          },
-          {
-            stage: 'Under Review',
-            timestamp: 'Pending',
-            note: '',
-            completed: false,
-          },
-          {
-            stage: 'Resolved',
-            timestamp: 'Pending',
-            note: '',
-            completed: false,
-          },
-        ],
-      };
+  const refreshRoleData = useCallback(async (role) => {
+    if (!role) {
+      setComplaints([]);
+      setAnalytics(null);
+      const annList = await fetchAnnouncements();
+      setAnnouncements(annList);
+      return;
+    }
 
-      setComplaints((prev) => [newRecord, ...prev]);
-      return newRecord;
-    },
-    [complaints.length, config, users]
-  );
-
-  const updateComplaint = useCallback((id, updates) => {
-    const nowIso = new Date().toISOString();
-    setComplaints((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        const nextStatus = updates.status || item.status;
-        const statusMeta = {
-          Submitted: 'Open',
-          'Under Review': 'Open',
-          'In Progress': 'In Progress',
-          Overdue: 'Overdue',
-          Resolved: 'Resolved',
-          Rejected: 'Resolved',
-        };
-        const nextTimeline = [...(item.timeline || [])];
-        if (updates.timelineNote || updates.status) {
-          nextTimeline.push({
-            stage: nextStatus,
-            timestamp: 'Just now',
-            note: updates.timelineNote || updates.staffResponse || '',
-            completed: true,
-          });
-        }
-        return {
-          ...item,
-          ...updates,
-          dbStatus: statusMeta[nextStatus] || item.dbStatus,
-          updatedAt: nowIso,
-          updatedLabel: 'Just now',
-          timeline: nextTimeline,
-        };
-      })
-    );
+    const tasks = [fetchComplaints(false), fetchAnnouncements()];
+    if (role === 'staff') {
+      tasks.push(fetchDashboardStats());
+    }
+    const results = await Promise.all(tasks);
+    setComplaints(results[0] || []);
+    setAnnouncements(results[1] || []);
+    if (role === 'staff') {
+      setAnalytics(results[2] || null);
+    } else {
+      setAnalytics(null);
+    }
   }, []);
 
-  const addComplaintNote = useCallback((id, note, reopen = false) => {
-    const nowIso = new Date().toISOString();
-    setComplaints((prev) =>
-      prev.map((item) => {
-        if (item.id !== id) return item;
-        const nextStatus = reopen ? 'Under Review' : item.status;
-        return {
-          ...item,
-          status: nextStatus,
-          dbStatus: reopen ? 'Open' : item.dbStatus,
-          updatedAt: nowIso,
-          updatedLabel: 'Just now',
-          timeline: [
-            ...(item.timeline || []),
-            {
-              stage: reopen ? 'Reopened by Citizen' : 'Citizen Information Added',
-              timestamp: 'Just now',
-              note,
-              completed: true,
-            },
-          ],
-        };
-      })
-    );
+  const addComplaint = useCallback(async (payload) => {
+    const created = await createComplaintApi({
+      title: payload.title,
+      category: payload.category,
+      description: payload.description,
+      ward_location: payload.location,
+      priority: payload.priority || 'Medium',
+    });
+    setComplaints((prev) => [created, ...prev]);
+    return created;
   }, []);
 
-  const createAnnouncement = useCallback((payload) => {
-    const id = `ANN-2026-${String(Date.now()).slice(-3)}`;
-    const newItem = {
-      id,
-      title: payload.title.trim(),
-      shortTitle: payload.title.trim().slice(0, 28),
+  const updateComplaint = useCallback(async (id, updates) => {
+    const updated = await updateComplaintStaffApi(id, {
+      ui_status: updates.status,
+      staff_id: updates.staffId,
+      priority: updates.priority,
+      internal_remark: updates.internalRemark,
+      staff_response: updates.staffResponse,
+      timeline_note: updates.timelineNote,
+    });
+    setComplaints((prev) =>
+      prev.map((item) => (item.id === id ? updated : item))
+    );
+    try {
+      const stats = await fetchDashboardStats();
+      setAnalytics(stats);
+    } catch {
+      // Ignore stats refresh failure
+    }
+    return updated;
+  }, []);
+
+  const addComplaintNote = useCallback(async (id, note, reopen = false) => {
+    const updated = await addComplaintNoteApi(id, { note, reopen });
+    setComplaints((prev) =>
+      prev.map((item) => (item.id === id ? updated : item))
+    );
+    return updated;
+  }, []);
+
+  const createAnnouncement = useCallback(async (payload) => {
+    const created = await createAnnouncementApi({
+      title: payload.title,
       category: payload.category,
       status: payload.status,
-      isFeatured: false,
-      department: 'Ward Office',
-      departmentShort: 'Ward Office',
-      publishedDate:
-        payload.status === 'Published'
-          ? payload.publishedDate || 'Today'
-          : '—',
-      summary: payload.summary.trim() || payload.fullContent.slice(0, 90),
-      fullContent: payload.fullContent.trim(),
-      attachments: payload.attachments || [],
-      targetAudience: payload.targetAudience || 'All citizens',
-      relatedIds: [],
-    };
-    setAnnouncements((prev) => [newItem, ...prev]);
-    return newItem;
-  }, []);
-
-  const updateAnnouncement = useCallback((id, updates) => {
-    setAnnouncements((prev) =>
-      prev.map((item) => (item.id === id ? { ...item, ...updates } : item))
-    );
-  }, []);
-
-  const deleteAnnouncement = useCallback((id) => {
-    setAnnouncements((prev) => prev.filter((item) => item.id !== id));
-  }, []);
-
-  const updateUserSection = useCallback((roleKey, updates) => {
-    setUsers((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        [roleKey]: {
-          ...prev[roleKey],
-          ...updates,
-        },
-      };
+      published_date: payload.publishedDate,
+      summary: payload.summary,
+      full_content: payload.fullContent,
+      target_audience: payload.targetAudience,
     });
+    setAnnouncements((prev) => [created, ...prev]);
+    return created;
+  }, []);
+
+  const updateAnnouncement = useCallback(async (id, updates) => {
+    const updated = await updateAnnouncementApi(id, {
+      title: updates.title,
+      category: updates.category,
+      status: updates.status,
+      published_date: updates.publishedDate,
+      summary: updates.summary,
+      full_content: updates.fullContent,
+      target_audience: updates.targetAudience,
+    });
+    setAnnouncements((prev) =>
+      prev.map((item) => (item.id === id ? updated : item))
+    );
+    return updated;
+  }, []);
+
+  const deleteAnnouncement = useCallback(async (id) => {
+    await deleteAnnouncementApi(id);
+    setAnnouncements((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const submitFaqFeedback = useCallback((faqId, isHelpful) => {
@@ -230,24 +167,121 @@ export function DataProvider({ children }) {
         complaints,
         announcements,
         faqs,
-        users,
         analytics,
         config,
-        auditLogs,
         faqFeedback,
         globalSearch,
         setGlobalSearch,
+        refreshRoleData,
         addComplaint,
         updateComplaint,
         addComplaintNote,
         createAnnouncement,
         updateAnnouncement,
         deleteAnnouncement,
-        updateUserSection,
         submitFaqFeedback,
       }}
     >
       {children}
     </DataContext.Provider>
+  );
+}
+
+export function AuthProvider({ children }) {
+  const { config, refreshRoleData } = useData();
+  const [authLoading, setAuthLoading] = useState(() => Boolean(getStoredToken()));
+  const [role, setRole] = useState(null);
+  const [activeUser, setActiveUser] = useState(null);
+
+  useEffect(() => {
+    const token = getStoredToken();
+    if (!token) {
+      return;
+    }
+
+    let active = true;
+    fetchCurrentUser()
+      .then(async (res) => {
+        if (!active) return;
+        setRole(res.account_type);
+        setActiveUser(res.user);
+        await refreshRoleData(res.account_type);
+      })
+      .catch(() => {
+        if (!active) return;
+        setStoredToken(null);
+        setRole(null);
+        setActiveUser(null);
+      })
+      .finally(() => {
+        if (active) setAuthLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [refreshRoleData]);
+
+  const login = useCallback(
+    async ({ username, password, accountType }) => {
+      const res = await loginAccount({
+        username,
+        password,
+        account_type: accountType,
+      });
+      setStoredToken(res.access_token);
+      setRole(res.account_type);
+      setActiveUser(res.user);
+      await refreshRoleData(res.account_type);
+      return res;
+    },
+    [refreshRoleData]
+  );
+
+  const register = useCallback(
+    async (payload) => {
+      const res = await registerAccount(payload);
+      setStoredToken(res.access_token);
+      setRole(res.account_type);
+      setActiveUser(res.user);
+      await refreshRoleData(res.account_type);
+      return res;
+    },
+    [refreshRoleData]
+  );
+
+  const logout = useCallback(async () => {
+    setStoredToken(null);
+    setRole(null);
+    setActiveUser(null);
+    await refreshRoleData(null);
+  }, [refreshRoleData]);
+
+  const updateProfile = useCallback(async (_targetRole, updates) => {
+    const res = await updateProfileApi(updates);
+    setActiveUser(res.user);
+    return res.user;
+  }, []);
+
+  const isAuthenticated = Boolean(role && activeUser);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        authLoading,
+        role,
+        isAuthenticated,
+        activeUser,
+        citizenProfile: role === 'citizen' ? activeUser : null,
+        staffProfile: role === 'staff' ? activeUser : null,
+        staffOfficers: config?.staffOfficers || [],
+        login,
+        register,
+        logout,
+        updateProfile,
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
   );
 }

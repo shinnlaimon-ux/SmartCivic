@@ -3,7 +3,6 @@ import { useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
-import { FileDropzone } from '../common/FileDropzone';
 import { FormField } from '../common/FormField';
 
 export function AnnouncementForm({ editingItem, onSave, onCancelEdit }) {
@@ -25,41 +24,50 @@ export function AnnouncementForm({ editingItem, onSave, onCancelEdit }) {
   const [title, setTitle] = useState(editingItem?.title || '');
   const [category, setCategory] = useState(editingItem?.category || categories[0]);
   const [summary, setSummary] = useState(editingItem?.summary || '');
-  const [fullContent, setFullContent] = useState(editingItem?.fullContent || '');
+  const [fullContent, setFullContent] = useState(editingItem?.full_content || '');
   const [publishedDate, setPublishedDate] = useState(
-    editingItem?.publishedDate && editingItem.publishedDate !== '—'
-      ? editingItem.publishedDate
+    editingItem?.published_date && editingItem.published_date !== '—'
+      ? editingItem.published_date
       : ''
   );
   const [targetAudience, setTargetAudience] = useState(
-    editingItem?.targetAudience || audiences[0]
+    editingItem?.target_audience || audiences[0]
   );
-  const [attachments, setAttachments] = useState(editingItem?.attachments || []);
   const [error, setError] = useState('');
+  const [saving, setSaving] = useState(false);
 
-  const handleSubmit = (status) => {
+  const handleSubmit = async (status) => {
     if (!title.trim()) {
       setError('Please enter a title.');
       return;
     }
+    if (!fullContent.trim()) {
+      setError('Please enter full content.');
+      return;
+    }
     setError('');
-    onSave({
-      id: editingItem?.id,
-      title,
-      category,
-      summary,
-      fullContent,
-      publishedDate: publishedDate || 'Today',
-      targetAudience,
-      attachments,
-      status,
-    });
-    if (!editingItem) {
-      setTitle('');
-      setSummary('');
-      setFullContent('');
-      setPublishedDate('');
-      setAttachments([]);
+    setSaving(true);
+    try {
+      await onSave({
+        id: editingItem?.id,
+        title,
+        category,
+        summary,
+        fullContent,
+        publishedDate: publishedDate || undefined,
+        targetAudience,
+        status,
+      });
+      if (!editingItem) {
+        setTitle('');
+        setSummary('');
+        setFullContent('');
+        setPublishedDate('');
+      }
+    } catch (err) {
+      setError(err.message || 'Failed to save announcement.');
+    } finally {
+      setSaving(false);
     }
   };
 
@@ -119,21 +127,11 @@ export function AnnouncementForm({ editingItem, onSave, onCancelEdit }) {
         />
       </FormField>
 
-      <FileDropzone
-        title={t('staff.uploadNoticeMedia')}
-        hint=""
-        files={attachments}
-        onAddFiles={(added) => setAttachments((prev) => [...prev, ...added])}
-        onRemoveFile={(name) =>
-          setAttachments((prev) => prev.filter((f) => f.name !== name))
-        }
-      />
-
       <FormField label={t('staff.publicationDate')} htmlFor="ann-date">
         <input
           id="ann-date"
           className="f"
-          placeholder="dd/mm/yyyy"
+          placeholder="e.g. 12 Nov 2026"
           value={publishedDate}
           onChange={(e) => setPublishedDate(e.target.value)}
         />
@@ -155,10 +153,14 @@ export function AnnouncementForm({ editingItem, onSave, onCancelEdit }) {
       </FormField>
 
       <div className="row">
-        <Button variant="secondary" onClick={() => handleSubmit('Draft')}>
+        <Button
+          variant="secondary"
+          disabled={saving}
+          onClick={() => handleSubmit('Draft')}
+        >
           {t('staff.saveAsDraft')}
         </Button>
-        <Button onClick={() => handleSubmit('Published')}>
+        <Button disabled={saving} onClick={() => handleSubmit('Published')}>
           {t('staff.publishNow')}
         </Button>
       </div>

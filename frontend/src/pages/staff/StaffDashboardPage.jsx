@@ -15,38 +15,29 @@ export function StaffDashboardPage() {
   const { analytics, complaints, globalSearch } = useData();
   const navigate = useNavigate();
 
-  const liveNew = complaints.filter((c) => c.status === 'Submitted').length;
-  const livePending = complaints.filter((c) => c.status === 'Under Review').length;
-  const liveInProgress = complaints.filter((c) => c.status === 'In Progress').length;
-  const liveResolved = complaints.filter((c) => c.status === 'Resolved').length;
-
-  const baseKpis = analytics?.kpis || {
-    total: 0,
-    newCount: 0,
-    pending: 0,
-    inProgress: 0,
-    resolved: 0,
-  };
-
-  // Combine historical ward archive baseline (analytics.json) with live complaint deltas
-  const extraCount = Math.max(0, complaints.length - 8);
-  const kpis = {
-    total: baseKpis.total + extraCount,
-    newCount: Math.max(liveNew, baseKpis.newCount + extraCount),
-    pending: Math.max(livePending, baseKpis.pending),
-    inProgress: Math.max(liveInProgress, baseKpis.inProgress),
-    resolved: Math.max(liveResolved, baseKpis.resolved),
+  const kpis = analytics?.kpis || {
+    total: complaints.length,
+    newCount: complaints.filter((c) => c.status === 'Submitted').length,
+    pending: complaints.filter((c) => c.status === 'Under Review').length,
+    inProgress: complaints.filter((c) => c.status === 'In Progress').length,
+    resolved: complaints.filter((c) => c.status === 'Resolved').length,
+    assignedToMe: complaints.filter((c) => c.staff_id === staffProfile?.staff_id)
+      .length,
   };
 
   const q = globalSearch.trim().toLowerCase();
-  const recentRows = complaints
+  const assignedList = complaints.filter(
+    (c) => c.staff_id === staffProfile?.staff_id
+  );
+  const recentSource = assignedList.length > 0 ? assignedList : complaints;
+  const recentRows = recentSource
     .filter(
       (c) =>
         !q ||
         c.id.toLowerCase().includes(q) ||
         c.title.toLowerCase().includes(q)
     )
-    .slice(0, 4);
+    .slice(0, 5);
 
   const columns = [
     { key: 'id', header: t('staff.id'), render: (r) => r.id.replace('SC-2026-', 'SC-') },
@@ -74,10 +65,13 @@ export function StaffDashboardPage() {
       <div>
         <h1>
           {t('staff.goodMorning', {
-            name: staffProfile?.firstName || 'Ravinder',
+            name: staffProfile?.first_name || 'Officer',
           })}
         </h1>
-        <p>{t('staff.newComplaintsSummary', { count: kpis.newCount })}</p>
+        <p>
+          {t('staff.newComplaintsSummary', { count: kpis.newCount })} · Assigned
+          to you: <b>{kpis.assignedToMe ?? assignedList.length}</b>
+        </p>
       </div>
 
       <div className="g5">
@@ -105,7 +99,7 @@ export function StaffDashboardPage() {
 
       <div className="cols">
         <Card>
-          <h3>{t('staff.recentComplaints')}</h3>
+          <h3>Assigned &amp; Recent Complaints</h3>
           <DataTable
             columns={columns}
             rows={recentRows}

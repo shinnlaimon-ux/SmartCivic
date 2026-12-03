@@ -11,38 +11,38 @@ export function StaffProfilePage() {
   const { t } = useTranslation();
   const { staffProfile, updateProfile, logout } = useAuth();
 
-  const [fullName, setFullName] = useState(staffProfile?.fullName || '');
-  const [staffId, setStaffId] = useState(staffProfile?.staffId || '');
-  const [department, setDepartment] = useState(staffProfile?.department || '');
+  const [fullName, setFullName] = useState(staffProfile?.full_name || '');
   const [designation, setDesignation] = useState(
     staffProfile?.designation || ''
   );
   const [email, setEmail] = useState(staffProfile?.email || '');
-  const [phone, setPhone] = useState(staffProfile?.phone || '');
+  const [phone, setPhone] = useState(staffProfile?.phone_number || '');
   const [savedMsg, setSavedMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
-  const handleSave = () => {
-    const firstName = fullName.trim().split(' ')[0] || staffProfile?.firstName;
-    updateProfile('staff', {
-      fullName,
-      firstName,
-      staffId,
-      department,
-      designation,
-      email,
-      phone,
-    });
-    setSavedMsg(t('profile.savedSuccess'));
+  const handleSave = async () => {
+    setErrorMsg('');
+    setSavedMsg('');
+    try {
+      await updateProfile('staff', {
+        full_name: fullName,
+        designation,
+        email,
+        phone_number: phone,
+      });
+      setSavedMsg(t('profile.savedSuccess'));
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to save profile.');
+    }
   };
 
   const handleReset = () => {
-    setFullName(staffProfile?.fullName || '');
-    setStaffId(staffProfile?.staffId || '');
-    setDepartment(staffProfile?.department || '');
+    setFullName(staffProfile?.full_name || '');
     setDesignation(staffProfile?.designation || '');
     setEmail(staffProfile?.email || '');
-    setPhone(staffProfile?.phone || '');
+    setPhone(staffProfile?.phone_number || '');
     setSavedMsg('');
+    setErrorMsg('');
   };
 
   return (
@@ -54,10 +54,15 @@ export function StaffProfilePage() {
           <div className="row" style={{ justifyContent: 'flex-start' }}>
             <Avatar
               size="lg"
-              initials={staffProfile?.initials || 'RK'}
-              name={fullName || 'Ravinder Kaur'}
+              initials={staffProfile?.initials || 'ST'}
+              name={fullName || 'Staff Officer'}
             />
-            <Button variant="secondary">{t('common.changePhoto')}</Button>
+            <div>
+              <h3>{staffProfile?.full_name}</h3>
+              <p>
+                {staffProfile?.staff_code} · Tier {staffProfile?.tier_level}
+              </p>
+            </div>
           </div>
 
           <div className="g2">
@@ -74,8 +79,8 @@ export function StaffProfilePage() {
               <input
                 id="sp-id"
                 className="f"
-                value={staffId}
-                onChange={(e) => setStaffId(e.target.value)}
+                value={staffProfile?.staff_code || ''}
+                disabled
               />
             </FormField>
 
@@ -83,8 +88,8 @@ export function StaffProfilePage() {
               <input
                 id="sp-dept"
                 className="f"
-                value={department}
-                onChange={(e) => setDepartment(e.target.value)}
+                value={staffProfile?.department || ''}
+                disabled
               />
             </FormField>
 
@@ -116,6 +121,7 @@ export function StaffProfilePage() {
             </FormField>
           </div>
 
+          {errorMsg && <span className="err">{errorMsg}</span>}
           {savedMsg && (
             <div className="ok-msg" role="status">
               {savedMsg}
@@ -132,9 +138,13 @@ export function StaffProfilePage() {
 
         <ProfilePreferences
           isStaff
-          newComplaintAlerts={staffProfile?.newComplaintAlerts}
-          securityNote={staffProfile?.lastLoginNote}
-          onTogglePreference={(patch) => updateProfile('staff', patch)}
+          newComplaintAlerts={staffProfile?.new_complaint_alerts}
+          securityNote={`Signed in as @${staffProfile?.username || ''}`}
+          onTogglePreference={(patch) =>
+            updateProfile('staff', {
+              new_complaint_alerts: patch.newComplaintAlerts,
+            })
+          }
           onLogout={logout}
         />
       </div>

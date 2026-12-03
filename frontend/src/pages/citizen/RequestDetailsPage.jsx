@@ -1,39 +1,63 @@
-import { useState } from 'react';
-import { AttachmentChip } from '../../components/common/AttachmentChip';
+import { useEffect, useState } from 'react';
 import { Button } from '../../components/common/Button';
 import { Card } from '../../components/common/Card';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { ComplaintTimeline } from '../../components/domain/ComplaintTimeline';
 import { useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
+import { fetchComplaintById } from '../../services/dataService';
 
 export function RequestDetailsPage({ id }) {
   const { t } = useTranslation();
   const { complaints, addComplaintNote } = useData();
+  const [fetched, setFetched] = useState(null);
+  const [fetchError, setFetchError] = useState('');
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
   const [receiptMsg, setReceiptMsg] = useState('');
 
-  const complaint = complaints.find((c) => c.id === id) || complaints[0];
+  const fromContext = complaints.find((c) => c.id === id);
+
+  useEffect(() => {
+    if (!id) return;
+    let active = true;
+    fetchComplaintById(id)
+      .then((data) => {
+        if (active) {
+          setFetched(data);
+          setFetchError('');
+        }
+      })
+      .catch((err) => {
+        if (active && !fromContext) {
+          setFetchError(err.message || t('details.notFound'));
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, [id, fromContext, t]);
+
+  const complaint = fromContext || fetched;
 
   if (!complaint) {
     return (
       <Card>
-        <h2>{t('details.notFound')}</h2>
+        <h2>{fetchError || t('details.notFound')}</h2>
         <Button to="/complaints">{t('nav.myComplaints')}</Button>
       </Card>
     );
   }
 
-  const handleSaveNote = () => {
+  const handleSaveNote = async () => {
     if (!noteText.trim()) return;
-    addComplaintNote(complaint.id, noteText.trim(), false);
+    await addComplaintNote(complaint.id, noteText.trim(), false);
     setNoteText('');
     setNoteOpen(false);
   };
 
-  const handleReopen = () => {
-    addComplaintNote(
+  const handleReopen = async () => {
+    await addComplaintNote(
       complaint.id,
       'Reopened by citizen for follow-up inspection',
       true
@@ -43,13 +67,13 @@ export function RequestDetailsPage({ id }) {
 
   const handleDownloadReceipt = () => {
     const content = [
-      `SmartCivic Grievance Receipt`,
+      'SmartCivic Grievance Receipt',
       `Tracking ID: ${complaint.id}`,
       `Title: ${complaint.title}`,
       `Category: ${complaint.category}`,
       `Status: ${complaint.status}`,
       `Location: ${complaint.location}`,
-      `Submitted: ${complaint.submittedLabel}`,
+      `Submitted: ${complaint.submitted_label}`,
     ].join('\n');
     const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
@@ -75,28 +99,21 @@ export function RequestDetailsPage({ id }) {
         <div style={{ display: 'grid', gap: 16 }}>
           <Card>
             <p>
-              {complaint.category} · Submitted {complaint.submittedLabel} ·{' '}
+              {complaint.category} · Submitted {complaint.submitted_label} ·{' '}
               {complaint.location}
             </p>
             <p style={{ color: 'var(--tx)' }}>{complaint.description}</p>
             <p style={{ fontSize: 13 }}>
-              <b>{t('details.slaTarget')}:</b> {complaint.slaHours}h · Tier{' '}
-              {complaint.officerTier}
-              {complaint.linkedComplaints?.length > 0 &&
-                ` · ${t('details.linkedReports')}: ${complaint.linkedComplaints.length}`}
+              <b>{t('details.slaTarget')}:</b> {complaint.sla_hours}h · Tier{' '}
+              {complaint.officer_tier}
+              {complaint.linked_complaints_count > 0 &&
+                ` · ${t('details.linkedReports')}: ${complaint.linked_complaints_count}`}
             </p>
-            {complaint.attachments?.length > 0 && (
-              <div className="row" style={{ justifyContent: 'flex-start' }}>
-                {complaint.attachments.map((att) => (
-                  <AttachmentChip key={att.name} name={att.name} size={att.size} />
-                ))}
-              </div>
-            )}
           </Card>
 
           <Card tinted>
             <h3>{t('details.staffResponse')}</h3>
-            <p>{complaint.staffResponse}</p>
+            <p>{complaint.staff_response}</p>
             {noteOpen && (
               <div style={{ display: 'grid', gap: 8 }}>
                 <textarea
@@ -107,7 +124,9 @@ export function RequestDetailsPage({ id }) {
                   onChange={(e) => setNoteText(e.target.value)}
                 />
                 <div className="row" style={{ justifyContent: 'flex-start' }}>
-                  <Button onClick={handleSaveNote}>{t('common.saveChanges')}</Button>
+                  <Button onClick={handleSaveNote}>
+                    {t('common.saveChanges')}
+                  </Button>
                   <Button variant="secondary" onClick={() => setNoteOpen(false)}>
                     {t('common.cancel')}
                   </Button>
@@ -145,8 +164,8 @@ export function RequestDetailsPage({ id }) {
           <Card tinted>
             <h3>{t('details.assignedOfficer')}</h3>
             <p>
-              {complaint.assignedOfficer
-                ? `${complaint.assignedOfficer.name} · ${complaint.assignedOfficer.department}`
+              {complaint.assigned_officer
+                ? `${complaint.assigned_officer.name} · ${complaint.assigned_officer.department}`
                 : t('staff.unassigned')}
             </p>
           </Card>

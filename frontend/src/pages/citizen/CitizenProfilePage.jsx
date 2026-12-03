@@ -12,14 +12,15 @@ export function CitizenProfilePage() {
   const { citizenProfile, updateProfile, logout } = useAuth();
   const { config } = useData();
 
-  const [fullName, setFullName] = useState(citizenProfile?.fullName || '');
+  const [fullName, setFullName] = useState(citizenProfile?.full_name || '');
   const [email, setEmail] = useState(citizenProfile?.email || '');
-  const [phone, setPhone] = useState(citizenProfile?.phone || '');
+  const [phone, setPhone] = useState(citizenProfile?.phone_number || '');
   const [preferredLanguage, setPreferredLanguage] = useState(
-    citizenProfile?.preferredLanguage || 'en'
+    citizenProfile?.preferred_language || 'en'
   );
-  const [address, setAddress] = useState(citizenProfile?.address || '');
+  const [address, setAddress] = useState(citizenProfile?.ward_location || '');
   const [savedMsg, setSavedMsg] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const languages = config?.languages || [
     { code: 'en', label: 'English' },
@@ -27,27 +28,32 @@ export function CitizenProfilePage() {
     { code: 'pa', label: 'ਪੰਜਾਬੀ' },
   ];
 
-  const handleSave = () => {
-    const firstName = fullName.trim().split(' ')[0] || citizenProfile?.firstName;
-    updateProfile('citizen', {
-      fullName,
-      firstName,
-      email,
-      phone,
-      preferredLanguage,
-      address,
-    });
-    setLanguage(preferredLanguage);
-    setSavedMsg(t('profile.savedSuccess'));
+  const handleSave = async () => {
+    setErrorMsg('');
+    setSavedMsg('');
+    try {
+      await updateProfile('citizen', {
+        full_name: fullName,
+        email: email || null,
+        phone_number: phone,
+        preferred_language: preferredLanguage.toUpperCase(),
+        ward_location: address,
+      });
+      setLanguage(preferredLanguage);
+      setSavedMsg(t('profile.savedSuccess'));
+    } catch (err) {
+      setErrorMsg(err.message || 'Failed to save profile.');
+    }
   };
 
   const handleReset = () => {
-    setFullName(citizenProfile?.fullName || '');
+    setFullName(citizenProfile?.full_name || '');
     setEmail(citizenProfile?.email || '');
-    setPhone(citizenProfile?.phone || '');
-    setPreferredLanguage(citizenProfile?.preferredLanguage || 'en');
-    setAddress(citizenProfile?.address || '');
+    setPhone(citizenProfile?.phone_number || '');
+    setPreferredLanguage(citizenProfile?.preferred_language || 'en');
+    setAddress(citizenProfile?.ward_location || '');
     setSavedMsg('');
+    setErrorMsg('');
   };
 
   return (
@@ -59,10 +65,13 @@ export function CitizenProfilePage() {
           <div className="row" style={{ justifyContent: 'flex-start' }}>
             <Avatar
               size="lg"
-              initials={citizenProfile?.initials || 'GS'}
-              name={fullName || 'Gurpreet Singh'}
+              initials={citizenProfile?.initials || 'CS'}
+              name={fullName || 'Citizen'}
             />
-            <Button variant="secondary">{t('common.changePhoto')}</Button>
+            <div>
+              <h3>{citizenProfile?.full_name}</h3>
+              <p>@{citizenProfile?.username}</p>
+            </div>
           </div>
 
           <div className="g2">
@@ -121,6 +130,7 @@ export function CitizenProfilePage() {
             />
           </FormField>
 
+          {errorMsg && <span className="err">{errorMsg}</span>}
           {savedMsg && (
             <div className="ok-msg" role="status">
               {savedMsg}
@@ -137,10 +147,15 @@ export function CitizenProfilePage() {
 
         <ProfilePreferences
           isStaff={false}
-          emailUpdates={citizenProfile?.emailUpdates}
-          smsUpdates={citizenProfile?.smsUpdates}
-          securityNote={citizenProfile?.passwordNote}
-          onTogglePreference={(patch) => updateProfile('citizen', patch)}
+          emailUpdates={citizenProfile?.email_updates}
+          smsUpdates={citizenProfile?.sms_updates}
+          securityNote={`Registered citizen account: @${citizenProfile?.username || ''}`}
+          onTogglePreference={(patch) =>
+            updateProfile('citizen', {
+              email_updates: patch.emailUpdates,
+              sms_updates: patch.smsUpdates,
+            })
+          }
           onLogout={logout}
         />
       </div>

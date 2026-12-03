@@ -81,8 +81,8 @@ export function StaffTopbar() {
       </div>
       <Link to="/staff/profile" style={{ textDecoration: 'none' }}>
         <Avatar
-          initials={staffProfile?.initials || 'RK'}
-          name={staffProfile?.fullName || 'Ravinder Kaur'}
+          initials={staffProfile?.initials || 'ST'}
+          name={staffProfile?.full_name || 'Staff Officer'}
         />
       </Link>
     </header>

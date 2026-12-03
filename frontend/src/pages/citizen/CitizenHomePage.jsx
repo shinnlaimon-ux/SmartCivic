@@ -1,8 +1,8 @@
-import { useAuth, useData } from '../../context/useAppContexts';
 import { Card } from '../../components/common/Card';
 import { StatCard } from '../../components/common/StatCard';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { HeroBanner } from '../../components/domain/HeroBanner';
+import { useAuth, useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
 import { Link } from '../../routes/router';
 
@@ -19,14 +19,14 @@ export function CitizenHomePage() {
   const resolved = complaints.filter((c) => c.status === 'Resolved').length;
 
   const recentComplaints = complaints.slice(0, 3);
-  const shortcutFaqs = faqs.filter((f) => f.isShortcut).slice(0, 3);
+  const shortcutFaqs = faqs.filter((f) => f.is_shortcut).slice(0, 3);
   const latestPublished = announcements.find((a) => a.status === 'Published');
 
   return (
     <>
       <HeroBanner
         title={t('home.welcome', {
-          name: citizenProfile?.firstName || 'Gurpreet',
+          name: citizenProfile?.first_name || 'Citizen',
         })}
         subtitle={t('home.heroSubtitle')}
         ctaLabel={t('home.registerCta')}
@@ -62,17 +62,21 @@ export function CitizenHomePage() {
       <div className="cols">
         <Card>
           <h2>{t('home.recentComplaints')}</h2>
-          {recentComplaints.map((item) => (
-            <div key={item.id} className="row">
-              <Link
-                to={`/complaints/${item.id}`}
-                style={{ color: 'var(--tx)', textDecoration: 'none' }}
-              >
-                <b>{item.id}</b> {item.title}
-              </Link>
-              <StatusBadge status={item.status} />
-            </div>
-          ))}
+          {recentComplaints.length === 0 ? (
+            <p>{t('common.noResults')}</p>
+          ) : (
+            recentComplaints.map((item) => (
+              <div key={item.id} className="row">
+                <Link
+                  to={`/complaints/${item.id}`}
+                  style={{ color: 'var(--tx)', textDecoration: 'none' }}
+                >
+                  <b>{item.id}</b> {item.title}
+                </Link>
+                <StatusBadge status={item.status} />
+              </div>
+            ))
+          )}
         </Card>
 
         <Card>
@@ -92,8 +96,7 @@ export function CitizenHomePage() {
               to="/announcements"
               style={{ color: 'var(--mu)', textDecoration: 'none' }}
             >
-              {latestPublished.title} ·{' '}
-              {latestPublished.departmentShort || latestPublished.department}
+              {latestPublished.title} · {latestPublished.department}
             </Link>
           )}
         </Card>

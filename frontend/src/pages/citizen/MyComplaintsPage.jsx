@@ -35,7 +35,7 @@ export function MyComplaintsPage() {
       category: categoryFilter,
     },
     sortBy,
-    dateField: 'submittedAt',
+    dateField: 'submitted_at',
   });
 
   const { currentPage, totalPages, pageItems, prevPage, nextPage } =

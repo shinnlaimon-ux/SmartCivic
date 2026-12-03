@@ -10,18 +10,24 @@ import { LanguageSelector } from './LanguageSelector';
 export function CitizenNavbar() {
   const { t } = useTranslation();
   const { toggleTheme } = useTheme();
-  const { citizenProfile } = useAuth();
-  const { config, complaints } = useData();
+  const { isAuthenticated, citizenProfile } = useAuth();
+  const { complaints } = useData();
   const [alertsOpen, setAlertsOpen] = useState(false);
 
-  const navLinks = config?.citizenNavLinks || [
-    { to: '/', labelKey: 'nav.home' },
-    { to: '/register', labelKey: 'nav.registerComplaint' },
-    { to: '/complaints', labelKey: 'nav.myComplaints' },
-    { to: '/faq', labelKey: 'nav.faq' },
-    { to: '/announcements', labelKey: 'nav.announcements' },
-    { to: '/profile', labelKey: 'nav.profile' },
-  ];
+  const navLinks = isAuthenticated
+    ? [
+        { to: '/', labelKey: 'nav.home' },
+        { to: '/register', labelKey: 'nav.registerComplaint' },
+        { to: '/complaints', labelKey: 'nav.myComplaints' },
+        { to: '/faq', labelKey: 'nav.faq' },
+        { to: '/announcements', labelKey: 'nav.announcements' },
+        { to: '/profile', labelKey: 'nav.profile' },
+      ]
+    : [
+        { to: '/', labelKey: 'nav.home' },
+        { to: '/faq', labelKey: 'nav.faq' },
+        { to: '/announcements', labelKey: 'nav.announcements' },
+      ];
 
   const activeAlerts = complaints
     .filter((c) => c.status === 'In Progress' || c.status === 'Under Review')
@@ -44,45 +50,66 @@ export function CitizenNavbar() {
       <Button variant="secondary" onClick={toggleTheme}>
         {t('nav.theme')}
       </Button>
-      <div className="alerts-popover">
-        <Button
-          variant="secondary"
-          onClick={() => setAlertsOpen((prev) => !prev)}
-          aria-expanded={alertsOpen}
-        >
-          {t('nav.alerts')} <span className="bd rev">{activeAlerts.length}</span>
-        </Button>
-        {alertsOpen && (
-          <Card className="alerts-panel" tinted>
-            <div className="row">
-              <h3>{t('nav.alerts')}</h3>
-              <button
-                type="button"
-                className="link-btn"
-                onClick={() => setAlertsOpen(false)}
-              >
-                ×
-              </button>
-            </div>
-            {activeAlerts.map((item) => (
-              <Link
-                key={item.id}
-                to={`/complaints/${item.id}`}
-                onClick={() => setAlertsOpen(false)}
-                style={{ color: 'var(--tx)', textDecoration: 'none', fontSize: 13 }}
-              >
-                <b>{item.id}</b> · {item.title}
-              </Link>
-            ))}
-          </Card>
-        )}
-      </div>
-      <Link to="/profile" style={{ textDecoration: 'none' }}>
-        <Avatar
-          initials={citizenProfile?.initials || 'GS'}
-          name={citizenProfile?.fullName || 'Gurpreet Singh'}
-        />
-      </Link>
+
+      {isAuthenticated ? (
+        <>
+          <div className="alerts-popover">
+            <Button
+              variant="secondary"
+              onClick={() => setAlertsOpen((prev) => !prev)}
+              aria-expanded={alertsOpen}
+            >
+              {t('nav.alerts')}{' '}
+              <span className="bd rev">{activeAlerts.length}</span>
+            </Button>
+            {alertsOpen && (
+              <Card className="alerts-panel" tinted>
+                <div className="row">
+                  <h3>{t('nav.alerts')}</h3>
+                  <button
+                    type="button"
+                    className="link-btn"
+                    onClick={() => setAlertsOpen(false)}
+                  >
+                    ×
+                  </button>
+                </div>
+                {activeAlerts.length === 0 ? (
+                  <p style={{ fontSize: 13 }}>{t('common.noResults')}</p>
+                ) : (
+                  activeAlerts.map((item) => (
+                    <Link
+                      key={item.id}
+                      to={`/complaints/${item.id}`}
+                      onClick={() => setAlertsOpen(false)}
+                      style={{
+                        color: 'var(--tx)',
+                        textDecoration: 'none',
+                        fontSize: 13,
+                      }}
+                    >
+                      <b>{item.id}</b> · {item.title}
+                    </Link>
+                  ))
+                )}
+              </Card>
+            )}
+          </div>
+          <Link to="/profile" style={{ textDecoration: 'none' }}>
+            <Avatar
+              initials={citizenProfile?.initials || 'CS'}
+              name={citizenProfile?.full_name || 'Citizen'}
+            />
+          </Link>
+        </>
+      ) : (
+        <div className="row" style={{ gap: 8 }}>
+          <Button variant="secondary" to="/login">
+            {t('nav.login')}
+          </Button>
+          <Button to="/signup">{t('nav.registerShort')}</Button>
+        </div>
+      )}
     </header>
   );
 }

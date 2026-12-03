@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card } from '../../components/common/Card';
 import { DataTable } from '../../components/common/DataTable';
+import { FilterChip } from '../../components/common/FilterChip';
 import { FormField } from '../../components/common/FormField';
 import { Pagination } from '../../components/common/Pagination';
 import { StatusBadge } from '../../components/common/StatusBadge';
@@ -13,14 +14,14 @@ import { useTranslation } from '../../hooks/useTranslation';
 export function StaffComplaintsPage() {
   const { t } = useTranslation();
   const { complaints, config, globalSearch, updateComplaint } = useData();
-  const { staffOfficers } = useAuth();
+  const { staffProfile, staffOfficers } = useAuth();
 
+  const [scopeFilter, setScopeFilter] = useState('assigned');
   const [statusFilter, setStatusFilter] = useState('All');
   const [categoryFilter, setCategoryFilter] = useState('All');
   const [priorityFilter, setPriorityFilter] = useState('All');
-  const [dateFilter, setDateFilter] = useState('');
   const [officerFilter, setOfficerFilter] = useState('All');
-  const [selectedId, setSelectedId] = useState('SC-2026-00417');
+  const [selectedId, setSelectedId] = useState(null);
 
   const categories = (config?.serviceCategories || []).map((c) => c.categoryName);
   const statuses = [
@@ -41,19 +42,19 @@ export function StaffComplaintsPage() {
       priority: priorityFilter,
     },
     sortBy: 'newest',
-    dateField: 'submittedAt',
+    dateField: 'submitted_at',
   });
 
   const filtered = baseFiltered.filter((item) => {
-    if (officerFilter !== 'All') {
-      const officerName = item.assignedOfficer?.shortName || 'Unassigned';
-      if (officerName !== officerFilter) return false;
+    if (scopeFilter === 'assigned' && staffProfile?.staff_id) {
+      if (item.staff_id !== staffProfile.staff_id) return false;
+    } else if (scopeFilter === 'unassigned') {
+      if (item.staff_id !== null) return false;
     }
-    if (dateFilter.trim()) {
-      const target = dateFilter.trim().toLowerCase();
-      if (!item.submittedLabel.toLowerCase().includes(target)) {
-        return false;
-      }
+
+    if (officerFilter !== 'All') {
+      const officerName = item.assigned_officer?.short_name || 'Unassigned';
+      if (officerName !== officerFilter) return false;
     }
     return true;
   });
@@ -62,7 +63,10 @@ export function StaffComplaintsPage() {
     usePagination(filtered, 6);
 
   const selectedComplaint =
-    complaints.find((c) => c.id === selectedId) || filtered[0] || complaints[0];
+    filtered.find((c) => c.id === selectedId) ||
+    filtered[0] ||
+    complaints.find((c) => c.id === selectedId) ||
+    null;
 
   const columns = [
     {
@@ -73,7 +77,7 @@ export function StaffComplaintsPage() {
     {
       key: 'citizen',
       header: t('staff.citizen'),
-      render: (r) => r.citizen?.shortName || r.citizen?.name,
+      render: (r) => r.citizen?.short_name || r.citizen?.name,
     },
     { key: 'title', header: t('staff.title') },
     {
@@ -86,7 +90,7 @@ export function StaffComplaintsPage() {
         return match?.shortLabel || r.category;
       },
     },
-    { key: 'submittedLabel', header: t('staff.date') },
+    { key: 'submitted_label', header: t('staff.date') },
     {
       key: 'priority',
       header: t('staff.priority'),
@@ -95,7 +99,7 @@ export function StaffComplaintsPage() {
     {
       key: 'officer',
       header: t('staff.officer'),
-      render: (r) => r.assignedOfficer?.shortName || t('staff.unassigned'),
+      render: (r) => r.assigned_officer?.short_name || t('staff.unassigned'),
     },
     {
       key: 'status',
@@ -125,10 +129,32 @@ export function StaffComplaintsPage() {
 
   return (
     <>
-      <h1>{t('staff.complaintManagement')}</h1>
+      <div className="row">
+        <h1>{t('staff.complaintManagement')}</h1>
+        <div className="row" style={{ gap: 8 }}>
+          <FilterChip
+            active={scopeFilter === 'assigned'}
+            onClick={() => setScopeFilter('assigned')}
+          >
+            Assigned to Me
+          </FilterChip>
+          <FilterChip
+            active={scopeFilter === 'unassigned'}
+            onClick={() => setScopeFilter('unassigned')}
+          >
+            Unassigned
+          </FilterChip>
+          <FilterChip
+            active={scopeFilter === 'all'}
+            onClick={() => setScopeFilter('all')}
+          >
+            All Ward
+          </FilterChip>
+        </div>
+      </div>
 
       <Card>
-        <div className="g5">
+        <div className="g4">
           <FormField label={t('staff.status')} htmlFor="sc-status">
             <select
               id="sc-status"
@@ -173,16 +199,6 @@ export function StaffComplaintsPage() {
               <option value="Medium">{t('priority.Medium')}</option>
               <option value="Low">{t('priority.Low')}</option>
             </select>
-          </FormField>
-
-          <FormField label={t('staff.submissionDate')} htmlFor="sc-date">
-            <input
-              id="sc-date"
-              className="f"
-              placeholder="e.g. Nov or 12 Oct"
-              value={dateFilter}
-              onChange={(e) => setDateFilter(e.target.value)}
-            />
           </FormField>
 
           <FormField label={t('staff.assignedOfficer')} htmlFor="sc-officer">

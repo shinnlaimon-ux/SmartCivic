@@ -14,8 +14,8 @@ export function ComplaintCard({ complaint }) {
       </div>
       <h3>{complaint.title}</h3>
       <p>
-        {complaint.category} · Submitted {complaint.submittedLabel} · Updated{' '}
-        {complaint.updatedLabel}
+        {complaint.category} · Submitted {complaint.submitted_label} · Updated{' '}
+        {complaint.updated_label}
       </p>
       <Button variant="secondary" to={`/complaints/${complaint.id}`}>
         {t('common.viewDetails')}

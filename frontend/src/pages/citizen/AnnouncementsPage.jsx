@@ -25,7 +25,7 @@ export function AnnouncementsPage() {
   ];
 
   const published = announcements.filter((a) => a.status === 'Published');
-  const featured = published.find((a) => a.isFeatured) || published[0];
+  const featured = published.find((a) => a.is_featured) || published[0];
 
   const gridItems = published.filter((item) => {
     if (category !== 'All' && item.category !== category) return false;
@@ -40,7 +40,7 @@ export function AnnouncementsPage() {
 
   const activeDetail =
     published.find((a) => a.id === selectedId) ||
-    gridItems.find((a) => !a.isFeatured) ||
+    gridItems.find((a) => !a.is_featured) ||
     gridItems[0] ||
     featured;
 
@@ -52,7 +52,7 @@ export function AnnouncementsPage() {
         <HeroBanner
           badge={`${t('announcements.featuredBadge')} · ${featured.category}`}
           title={featured.title}
-          subtitle={`${featured.department} · ${featured.publishedDate}`}
+          subtitle={`${featured.department} · ${featured.published_date}`}
           ctaLabel={t('common.readMore')}
           onCtaClick={() => setSelectedId(featured.id)}
         />
@@ -89,11 +89,7 @@ export function AnnouncementsPage() {
         ))}
       </div>
 
-      <AnnouncementDetail
-        announcement={activeDetail}
-        allAnnouncements={published}
-        onSelectRelated={(rel) => setSelectedId(rel.id)}
-      />
+      <AnnouncementDetail announcement={activeDetail} />
     </>
   );
 }

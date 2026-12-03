@@ -4,8 +4,7 @@ import { Card } from '../components/common/Card';
 import { FormField } from '../components/common/FormField';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { LanguageSelector } from '../components/navigation/LanguageSelector';
-import { PortalSwitcher } from '../components/navigation/PortalSwitcher';
-import { useAuth, useData, useTheme } from '../context/useAppContexts';
+import { useAuth, useTheme } from '../context/useAppContexts';
 import { useTranslation } from '../hooks/useTranslation';
 import { Link, NavLink } from '../routes/router';
 import { useNavigate } from '../routes/routerHooks';
@@ -13,41 +12,41 @@ import { useNavigate } from '../routes/routerHooks';
 export function LoginPage() {
   const { t } = useTranslation();
   const { isDark, toggleTheme } = useTheme();
-  const { loginAs, citizenProfile, staffProfile } = useAuth();
-  const { config } = useData();
+  const { login } = useAuth();
   const navigate = useNavigate();
 
   const [roleTab, setRoleTab] = useState('citizen');
-  const [identifier, setIdentifier] = useState('gurpreet@example.com');
-  const [department, setDepartment] = useState(
-    config?.serviceCategories?.[0]?.departmentName ||
-      'Public Works & Roads Department'
-  );
-  const [password, setPassword] = useState('password123');
-  const [remember, setRemember] = useState(true);
-
-  const departments = (config?.serviceCategories || []).map(
-    (c) => c.departmentName
-  );
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
+  const [submitting, setSubmitting] = useState(false);
 
   const handleSelectRole = (nextRole) => {
     setRoleTab(nextRole);
-    if (nextRole === 'staff') {
-      setIdentifier(staffProfile?.email || 'r.kaur@ward.gov.in');
-    } else {
-      setIdentifier(citizenProfile?.email || 'gurpreet@example.com');
-    }
+    setErrorMsg('');
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    loginAs(roleTab);
-    navigate(roleTab === 'staff' ? '/staff' : '/');
+    setErrorMsg('');
+    setSubmitting(true);
+
+    try {
+      await login({
+        username: identifier,
+        password,
+        accountType: roleTab,
+      });
+      navigate(roleTab === 'staff' ? '/staff' : '/');
+    } catch (err) {
+      setErrorMsg(err.message || 'Invalid username or password.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <div className={`pg ${isDark ? 'dark' : ''}`}>
-      <PortalSwitcher />
       <header className="nav">
         <Link className="logo" to="/">
           {t('nav.brand')}
@@ -81,7 +80,12 @@ export function LoginPage() {
                 <button
                   type="button"
                   className={`chip ${roleTab === 'citizen' ? 'on' : ''}`}
-                  style={{ flex: 1, justifyContent: 'center', fontWeight: 700, minHeight: 44 }}
+                  style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    minHeight: 44,
+                  }}
                   onClick={() => handleSelectRole('citizen')}
                 >
                   {t('login.citizen')}
@@ -89,7 +93,12 @@ export function LoginPage() {
                 <button
                   type="button"
                   className={`chip ${roleTab === 'staff' ? 'on' : ''}`}
-                  style={{ flex: 1, justifyContent: 'center', fontWeight: 700, minHeight: 44 }}
+                  style={{
+                    flex: 1,
+                    justifyContent: 'center',
+                    fontWeight: 700,
+                    minHeight: 44,
+                  }}
                   onClick={() => handleSelectRole('staff')}
                 >
                   {t('login.staffOfficer')}
@@ -112,8 +121,8 @@ export function LoginPage() {
               <FormField
                 label={
                   roleTab === 'staff'
-                    ? t('login.staffIdentifier')
-                    : t('login.citizenIdentifier')
+                    ? 'Username, Staff ID, or Email *'
+                    : 'Username, Phone, or Email *'
                 }
                 htmlFor="login-id"
               >
@@ -121,28 +130,16 @@ export function LoginPage() {
                   id="login-id"
                   className="f"
                   type="text"
+                  placeholder={
+                    roleTab === 'staff'
+                      ? 'e.g. ravinder or r.kaur@ward.gov.in'
+                      : 'e.g. gurpreet or gurpreet@example.com'
+                  }
                   value={identifier}
                   onChange={(e) => setIdentifier(e.target.value)}
                   required
                 />
               </FormField>
-
-              {roleTab === 'staff' && (
-                <FormField label={t('login.department')} htmlFor="login-dept">
-                  <select
-                    id="login-dept"
-                    className="f"
-                    value={department}
-                    onChange={(e) => setDepartment(e.target.value)}
-                  >
-                    {departments.map((dept) => (
-                      <option key={dept} value={dept}>
-                        {dept}
-                      </option>
-                    ))}
-                  </select>
-                </FormField>
-              )}
 
               <FormField
                 label={
@@ -156,129 +153,46 @@ export function LoginPage() {
                   id="login-pass"
                   className="f"
                   type="password"
+                  placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
                 />
               </FormField>
 
-              <div className="row" style={{ justifyContent: 'space-between' }}>
-                <label
-                  style={{
-                    fontWeight: 500,
-                    fontSize: 14,
-                    display: 'inline-flex',
-                    alignItems: 'center',
-                    gap: 8,
-                    margin: 0,
-                    cursor: 'pointer',
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    checked={remember}
-                    onChange={(e) => setRemember(e.target.checked)}
-                  />
-                  {t('login.remember')}
-                </label>
-                <Link
-                  to="/faq"
-                  style={{
-                    color: 'var(--tx)',
-                    fontSize: 13,
-                    fontWeight: 600,
-                    textDecoration: 'none',
-                  }}
-                >
-                  {t('login.forgotPassword')}
-                </Link>
-              </div>
+              {errorMsg && (
+                <span className="err" role="alert">
+                  {errorMsg}
+                </span>
+              )}
 
-              <Button type="submit" style={{ width: '100%' }}>
-                {roleTab === 'staff'
-                  ? t('login.signInStaff')
-                  : t('login.signInCitizen')}
-              </Button>
-
-              <Button
-                variant="secondary"
-                style={{ width: '100%' }}
-                onClick={() => {
-                  loginAs(roleTab);
-                  navigate(roleTab === 'staff' ? '/staff' : '/');
-                }}
-              >
-                {roleTab === 'staff' ? t('login.signInSso') : t('login.signInOtp')}
+              <Button type="submit" disabled={submitting} style={{ width: '100%' }}>
+                {submitting
+                  ? 'Signing in...'
+                  : roleTab === 'staff'
+                    ? t('login.signInStaff')
+                    : t('login.signInCitizen')}
               </Button>
             </form>
+
+            <p style={{ textAlign: 'center', fontSize: 13 }}>
+              Don&apos;t have an account?{' '}
+              <Link to="/signup" style={{ color: 'var(--tx)', fontWeight: 700 }}>
+                Register
+              </Link>
+            </p>
           </Card>
 
           <div style={{ display: 'grid', gap: 16, alignContent: 'start' }}>
             <Card tinted>
-              <h3>{t('login.quickDemo')}</h3>
-              <p style={{ fontSize: 13 }}>{t('login.quickDemoDesc')}</p>
-              <div style={{ display: 'grid', gap: 10 }}>
-                <div
-                  style={{
-                    padding: 12,
-                    background: 'var(--sf)',
-                    borderRadius: 10,
-                    border: '1px solid var(--bd)',
-                    display: 'grid',
-                    gap: 6,
-                  }}
-                >
-                  <div className="row">
-                    <b>{citizenProfile?.fullName || 'Gurpreet Singh'}</b>
-                    <StatusBadge status="In Progress" label={t('login.citizen')} />
-                  </div>
-                  <p style={{ fontSize: 12 }}>
-                    {citizenProfile?.ward || 'Model Town Ward · Resident'}
-                  </p>
-                  <Button
-                    variant="secondary"
-                    style={{ minHeight: 36, fontSize: 13, width: '100%' }}
-                    onClick={() => {
-                      loginAs('citizen');
-                      navigate('/');
-                    }}
-                  >
-                    {t('login.enterCitizen')}
-                  </Button>
-                </div>
-
-                <div
-                  style={{
-                    padding: 12,
-                    background: 'var(--sf)',
-                    borderRadius: 10,
-                    border: '1px solid var(--bd)',
-                    display: 'grid',
-                    gap: 6,
-                  }}
-                >
-                  <div className="row">
-                    <b>{staffProfile?.fullName || 'Ravinder Kaur'}</b>
-                    <StatusBadge
-                      status="Under Review"
-                      label={t('login.staffOfficer')}
-                    />
-                  </div>
-                  <p style={{ fontSize: 12 }}>
-                    {staffProfile?.department} · {staffProfile?.designation}
-                  </p>
-                  <Button
-                    variant="secondary"
-                    style={{ minHeight: 36, fontSize: 13, width: '100%' }}
-                    onClick={() => {
-                      loginAs('staff');
-                      navigate('/staff');
-                    }}
-                  >
-                    {t('login.enterStaff')}
-                  </Button>
-                </div>
-              </div>
+              <h3>New to SmartCivic?</h3>
+              <p style={{ fontSize: 13 }}>
+                Create a new Citizen or Staff account to submit complaints,
+                track resolution progress, and view ward notices.
+              </p>
+              <Button variant="secondary" to="/signup">
+                Create an Account
+              </Button>
             </Card>
 
             <Card>
