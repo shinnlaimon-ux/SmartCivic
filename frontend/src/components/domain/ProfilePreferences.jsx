@@ -79,9 +79,11 @@ export function ProfilePreferences({
             value={theme}
             onChange={(e) => setTheme(e.target.value)}
           >
-            <option value="light">{t('profile.light')}</option>
             <option value="dark">{t('profile.dark')}</option>
-            {!isStaff && <option value="system">{t('profile.system')}</option>}
+            <option value="light">{t('profile.light')}</option>
+            <option value="matcha">Matcha</option>
+            <option value="lavendar">Lavendar</option>
+            <option value="summar">Summar</option>
           </select>
         </FormField>
       </Card>

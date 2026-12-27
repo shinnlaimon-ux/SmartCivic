@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useAuth, useData, useTheme } from '../../context/useAppContexts';
+import { useAuth, useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
 import { Link } from '../../routes/router';
 import { useLocation, useNavigate } from '../../routes/routerHooks';
@@ -7,10 +7,10 @@ import { Avatar } from '../common/Avatar';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { LanguageSelector } from './LanguageSelector';
+import { ThemeSelector } from './ThemeSelector';
 
 export function StaffTopbar() {
   const { t } = useTranslation();
-  const { toggleTheme } = useTheme();
   const { staffProfile } = useAuth();
   const { complaints, globalSearch, setGlobalSearch } = useData();
   const { pathname } = useLocation();
@@ -40,9 +40,7 @@ export function StaffTopbar() {
       />
       <span className="sp" />
       <LanguageSelector />
-      <Button variant="secondary" onClick={toggleTheme}>
-        {t('nav.theme')}
-      </Button>
+      <ThemeSelector />
       <div className="alerts-popover">
         <Button
           variant="secondary"

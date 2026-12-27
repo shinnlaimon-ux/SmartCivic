@@ -4,6 +4,7 @@ import { Card } from '../components/common/Card';
 import { FormField } from '../components/common/FormField';
 import { StatusBadge } from '../components/common/StatusBadge';
 import { LanguageSelector } from '../components/navigation/LanguageSelector';
+import { ThemeSelector } from '../components/navigation/ThemeSelector';
 import { useAuth, useData, useTheme } from '../context/useAppContexts';
 import { useTranslation } from '../hooks/useTranslation';
 import { Link, NavLink } from '../routes/router';
@@ -11,7 +12,7 @@ import { useNavigate } from '../routes/routerHooks';
 
 export function RegisterAccountPage() {
   const { t } = useTranslation();
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark } = useTheme();
   const { register } = useAuth();
   const { config } = useData();
   const navigate = useNavigate();
@@ -85,9 +86,7 @@ export function RegisterAccountPage() {
         </nav>
         <span className="sp" />
         <LanguageSelector />
-        <Button variant="secondary" onClick={toggleTheme}>
-          {t('nav.theme')}
-        </Button>
+        <ThemeSelector />
       </header>
 
       <main className="w" style={{ flex: 1 }}>

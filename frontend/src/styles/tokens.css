@@ -1,5 +1,4 @@
-:root,
-.pg {
+:root {
   --bg: #c8d9e6;
   --sf: #fff;
   --sf2: #f5efeb;
@@ -13,6 +12,7 @@
   --hero: #2f4156;
 }
 
+:root.dark,
 .dark,
 .pg.dark {
   --bg: #2f4156;
@@ -26,4 +26,52 @@
   --bf: #2f4156;
   --bd: #567c8d;
   --hero: #243445;
+}
+
+:root.matcha,
+.matcha,
+.pg.matcha {
+  --bg: #c7ddaa;
+  --sf: #e6f0c3;
+  --sf2: #fff2a6;
+  --nv: #e6f0c3;
+  --tx: #364a28;
+  --mu: #4c633b;
+  --ac: #5d7d43;
+  --bt: #4e6b38;
+  --bf: #e6f0c3;
+  --bd: #a7bc9a;
+  --hero: #4e6b38;
+}
+
+:root.lavendar,
+.lavendar,
+.pg.lavendar {
+  --bg: #c59ac0;
+  --sf: #ffd6e4;
+  --sf2: #f1b9cc;
+  --nv: #ffd6e4;
+  --tx: #5d385a;
+  --mu: #75506f;
+  --ac: #996b90;
+  --bt: #5d385a;
+  --bf: #ffd6e4;
+  --bd: #c59ac0;
+  --hero: #5d385a;
+}
+
+:root.summar,
+.summar,
+.pg.summar {
+  --bg: #d4c4a8;
+  --sf: #faf7f2;
+  --sf2: #f4f6f6;
+  --nv: #faf7f2;
+  --tx: #4a3628;
+  --mu: #6e5542;
+  --ac: #b55b2a;
+  --bt: #e59866;
+  --bf: #4a3628;
+  --bd: #d4c4a8;
+  --hero: #9e4b20;
 }
