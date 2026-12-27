@@ -2,12 +2,16 @@ import { useEffect, useState } from 'react';
 import { ThemeContext } from './useAppContexts';
 
 const STORAGE_KEY = 'sc-theme';
+const THEME_OPTIONS = ['dark', 'light', 'matcha', 'lavendar', 'summar'];
 
 function readStoredTheme() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === 'dark' || saved === 'light' || saved === 'system') {
+    if (THEME_OPTIONS.includes(saved)) {
       return saved;
+    }
+    if (saved === 'system' && typeof window !== 'undefined' && window.matchMedia) {
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     }
   } catch {
     // Ignore storage errors
@@ -17,27 +21,23 @@ function readStoredTheme() {
 
 export function ThemeProvider({ children }) {
   const [theme, setThemeState] = useState(readStoredTheme);
-  const [systemDark, setSystemDark] = useState(() => {
-    if (typeof window !== 'undefined' && window.matchMedia) {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches;
-    }
-    return false;
-  });
+
+  const isDark = theme === 'dark';
 
   useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const onChange = (e) => setSystemDark(e.matches);
-    media.addEventListener('change', onChange);
-    return () => media.removeEventListener('change', onChange);
-  }, []);
-
-  const isDark = theme === 'dark' || (theme === 'system' && systemDark);
+    if (typeof document === 'undefined') return;
+    const root = document.documentElement;
+    root.classList.remove(...THEME_OPTIONS);
+    if (theme !== 'light') {
+      root.classList.add(theme);
+    }
+  }, [theme]);
 
   const setTheme = (next) => {
-    setThemeState(next);
+    const valid = THEME_OPTIONS.includes(next) ? next : 'light';
+    setThemeState(valid);
     try {
-      localStorage.setItem(STORAGE_KEY, next);
+      localStorage.setItem(STORAGE_KEY, valid);
     } catch {
       // Ignore storage errors
     }

@@ -1,15 +1,15 @@
 import { useState } from 'react';
-import { useAuth, useData, useTheme } from '../../context/useAppContexts';
+import { useAuth, useData } from '../../context/useAppContexts';
 import { useTranslation } from '../../hooks/useTranslation';
 import { Link, NavLink } from '../../routes/router';
 import { Avatar } from '../common/Avatar';
 import { Button } from '../common/Button';
 import { Card } from '../common/Card';
 import { LanguageSelector } from './LanguageSelector';
+import { ThemeSelector } from './ThemeSelector';
 
 export function CitizenNavbar() {
   const { t } = useTranslation();
-  const { toggleTheme } = useTheme();
   const { isAuthenticated, citizenProfile } = useAuth();
   const { complaints } = useData();
   const [alertsOpen, setAlertsOpen] = useState(false);
@@ -47,9 +47,7 @@ export function CitizenNavbar() {
       </nav>
       <span className="sp" />
       <LanguageSelector />
-      <Button variant="secondary" onClick={toggleTheme}>
-        {t('nav.theme')}
-      </Button>
+      <ThemeSelector />
 
       {isAuthenticated ? (
         <>
