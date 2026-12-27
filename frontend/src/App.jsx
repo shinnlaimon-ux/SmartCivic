@@ -1,3 +1,4 @@
+import { ChatbotWidget } from './components/common/ChatbotWidget';
 import { AuthProvider } from './context/AuthContext';
 import { DataProvider } from './context/DataContext';
 import { LanguageProvider } from './context/LanguageContext';
@@ -13,6 +14,7 @@ export default function App() {
           <AuthProvider>
             <RouterProvider>
               <AppRouter />
+              <ChatbotWidget />
             </RouterProvider>
           </AuthProvider>
         </DataProvider>
