@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from database import Base, SessionLocal, engine
-from routers import announcements, auth, complaints, dashboard, faqs
+from routers import announcements, auth, chat, complaints, dashboard, faqs
 from seed import seed_database
 
 
@@ -49,6 +49,7 @@ app.include_router(complaints.router)
 app.include_router(announcements.router)
 app.include_router(faqs.router)
 app.include_router(dashboard.router)
+app.include_router(chat.router)
 
 
 @app.get("/")

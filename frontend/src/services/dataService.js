@@ -162,3 +162,12 @@ export function deleteAnnouncementApi(id) {
 export function fetchDashboardStats() {
   return apiRequest('/api/dashboard/stats');
 }
+
+// ---------- Chatbot API ----------
+
+export function sendChatMessage(payload) {
+  return apiRequest('/api/chat', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
