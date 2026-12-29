@@ -6,7 +6,7 @@ const THEME_OPTIONS = [
   { value: 'light', labelKey: 'profile.light', fallback: 'Light' },
   { value: 'matcha', labelKey: null, fallback: 'Matcha' },
   { value: 'lavendar', labelKey: null, fallback: 'Lavendar' },
-  { value: 'summar', labelKey: null, fallback: 'Summar' },
+  { value: 'summer', labelKey: null, fallback: 'Summer' },
 ];
 
 export function ThemeSelector({ style }) {
