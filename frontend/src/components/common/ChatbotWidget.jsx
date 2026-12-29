@@ -6,33 +6,33 @@ import './ChatbotWidget.css';
 
 const COPY = {
   en: {
-    title: 'CivicBot',
+    title: 'Ku Nye',
     online: 'Online',
     greeting: 'Hi there! \u{1F44B}\nHow can I help you today?',
     placeholder: 'Type a message...',
-    openLabel: 'Open CivicBot chat assistant',
+    openLabel: 'Open Ku Nye chat assistant',
     closeLabel: 'Close chat assistant',
     minimizeLabel: 'Minimize chat assistant',
     sendLabel: 'Send message',
     errorPrefix: 'Error: ',
   },
   hi: {
-    title: 'CivicBot',
+    title: 'Ku Nye',
     online: 'ऑनलाइन',
     greeting: 'नमस्ते! \u{1F44B}\nआज मैं आपकी क्या मदद कर सकता हूँ?',
     placeholder: 'संदेश लिखें...',
-    openLabel: 'CivicBot चैट सहायक खोलें',
+    openLabel: 'Ku Nye चैट सहायक खोलें',
     closeLabel: 'चैट सहायक बंद करें',
     minimizeLabel: 'चैट सहायक छोटा करें',
     sendLabel: 'संदेश भेजें',
     errorPrefix: 'त्रुटि: ',
   },
   pa: {
-    title: 'CivicBot',
+    title: 'Ku Nye',
     online: 'ਆਨਲਾਈਨ',
     greeting: 'ਸਤ ਸ੍ਰੀ ਅਕਾਲ! \u{1F44B}\nਅੱਜ ਮੈਂ ਤੁਹਾਡੀ ਕੀ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?',
     placeholder: 'ਸੁਨੇਹਾ ਲਿਖੋ...',
-    openLabel: 'CivicBot ਚੈਟ ਸਹਾਇਕ ਖੋਲ੍ਹੋ',
+    openLabel: 'Ku Nye ਚੈਟ ਸਹਾਇਕ ਖੋਲ੍ਹੋ',
     closeLabel: 'ਚੈਟ ਸਹਾਇਕ ਬੰਦ ਕਰੋ',
     minimizeLabel: 'ਚੈਟ ਸਹਾਇਕ ਛੋਟਾ ਕਰੋ',
     sendLabel: 'ਸੁਨੇਹਾ ਭੇਜੋ',
@@ -245,7 +245,7 @@ function ChatbotPanel() {
               </div>
               <div
                 className="sc-chatbot-bubble bot sc-chatbot-typing"
-                aria-label="CivicBot is typing"
+                aria-label="Ku Nye is typing"
               >
                 <span />
                 <span />
