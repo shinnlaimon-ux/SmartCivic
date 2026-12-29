@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { ThemeContext } from './useAppContexts';
 
 const STORAGE_KEY = 'sc-theme';
-const THEME_OPTIONS = ['dark', 'light', 'matcha', 'lavendar', 'summar'];
+const THEME_OPTIONS = ['dark', 'light', 'matcha', 'lavendar', 'summer'];
 
 function readStoredTheme() {
   try {

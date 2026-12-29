@@ -83,7 +83,7 @@ export function ProfilePreferences({
             <option value="light">{t('profile.light')}</option>
             <option value="matcha">Matcha</option>
             <option value="lavendar">Lavendar</option>
-            <option value="summar">Summar</option>
+            <option value="summer">Summer</option>
           </select>
         </FormField>
       </Card>

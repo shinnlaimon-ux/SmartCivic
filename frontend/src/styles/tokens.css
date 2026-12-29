@@ -60,9 +60,9 @@
   --hero: #5d385a;
 }
 
-:root.summar,
-.summar,
-.pg.summar {
+:root.summer,
+.summer,
+.pg.summer {
   --bg: #d4c4a8;
   --sf: #faf7f2;
   --sf2: #f4f6f6;
