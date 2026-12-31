@@ -232,8 +232,6 @@ Run these commands inside `frontend/`:
 - [smartcivic_database_structure.md](smartcivic_database_structure.md) — Database schema documentation
 - [smartcivic_react_architecture_schema.md](smartcivic_react_architecture_schema.md) — Frontend React architecture schema
 
-![SmartCivic ER Diagram](SmartCivic_ER_Diagram.png)
-
 ---
 
 ## Prototype Considerations
